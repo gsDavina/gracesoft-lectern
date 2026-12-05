@@ -665,3 +665,63 @@
     color: #a3a3b2;
   }
 }
+
+/* Unlock screen (passphrase-protected decks) */
+@layer gs-engine {
+  .gs-unlock {
+    box-sizing: border-box;
+    max-width: 420px;
+    margin: 15vh auto 0;
+    padding: 32px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #1b1b1f;
+    font:
+      16px/1.5 system-ui,
+      sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gs-unlock h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+  }
+  .gs-unlock input {
+    padding: 10px 12px;
+    font: inherit;
+    border: 1px solid #8a8a99;
+    border-radius: 8px;
+  }
+  .gs-unlock input:focus-visible,
+  .gs-unlock button:focus-visible {
+    outline: 3px solid #372aac;
+    outline-offset: 2px;
+  }
+  .gs-unlock button {
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 600;
+    border: 0;
+    border-radius: 8px;
+    background: #372aac;
+    color: #fff;
+    cursor: pointer;
+  }
+  .gs-unlock button:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .gs-unlock-error {
+    margin: 0;
+    min-height: 1.5em;
+    color: #b3261e;
+  }
+}
+
+@layer gs-engine {
+  .gs-deck[data-gs-theme-loading] .gs-canvas,
+  .gs-deck[data-gs-theme-loading] .gs-chrome {
+    visibility: hidden;
+  }
+}

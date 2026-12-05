@@ -1,7 +1,7 @@
 import { parse as parseYaml } from 'yaml';
-import { stripBom } from '../model/inline';
-import type { Diagnostic } from './validate';
-import type { BlockInput, DeckInput, SlideInput } from './schema';
+import { stripBom } from '../model/inline.js';
+import type { Diagnostic } from './validate.js';
+import type { BlockInput, DeckInput, SlideInput } from './schema.js';
 
 /**
  * Markdown deck format (flat — nesting needs JSON, decision D1):

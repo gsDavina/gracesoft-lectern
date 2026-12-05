@@ -5,8 +5,8 @@ export {
   type DeckPosition,
   type DeckEvents,
   type DeckPlugin,
-} from './runtime/deck';
-export { renderBlock, renderSlide } from './runtime/render';
+} from './runtime/deck.js';
+export { renderBlock, renderSlide } from './runtime/render.js';
 export {
   audienceSync,
   mountPresenter,
@@ -15,9 +15,9 @@ export {
   expectedElapsed,
   isPresenterUrl,
   type PresenterView,
-} from './runtime/presenter';
-export { counterText, progressFraction, sectionLabel, featureEnabled } from './runtime/features';
-export { navOrder, type NavEntry } from './model/nav';
+} from './runtime/presenter.js';
+export { counterText, progressFraction, sectionLabel, featureEnabled } from './runtime/features.js';
+export { navOrder, type NavEntry } from './model/nav.js';
 export {
   parseInline,
   renderInline,
@@ -25,14 +25,14 @@ export {
   inlineToText,
   safeUrl,
   type Inline,
-} from './model/inline';
+} from './model/inline.js';
 export {
   estimateSlideSeconds,
   estimateDeckSeconds,
   countWords,
   formatDuration,
-} from './model/timing';
-export { CANVAS } from './model/defaults';
-export type * from './model/types';
+} from './model/timing.js';
+export { CANVAS } from './model/defaults.js';
+export type * from './model/types.js';
 
 export const VERSION = '0.1.0';

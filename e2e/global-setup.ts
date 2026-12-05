@@ -26,4 +26,26 @@ export default async function globalSetup(): Promise<void> {
     );
   }
   writeFileSync(resolve(out, 'page.css'), 'html,body{margin:0;height:100%;background:#000}\n');
+  await buildExamples();
+}
+
+export const EXAMPLE_PASSPHRASE = 'example passphrase';
+
+/** Builds every example project with the real CLI (dist), encrypting where configured. */
+export async function buildExamples(): Promise<void> {
+  const here = resolve(fileURLToPath(new URL('.', import.meta.url)));
+  const cli = await import(pathToFileURL(resolve(here, '../packages/cli/dist/index.js')).href);
+  const examples = resolve(here, '../examples');
+  process.env.LECTERN_PASSPHRASE = EXAMPLE_PASSPHRASE;
+  try {
+    for (const name of readdirSync(examples)) {
+      const root = resolve(examples, name);
+      const project = await cli.loadConfig(root);
+      const quiet = { info() {}, warn() {}, error: (m: string) => console.error(m) };
+      const res = await cli.build(project, {}, quiet);
+      if (!res.ok) throw new Error(`example ${name} failed to build`);
+    }
+  } finally {
+    delete process.env.LECTERN_PASSPHRASE;
+  }
 }

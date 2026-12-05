@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "meta": { "title": "Untitled deck" },
+  "slides": [
+    {
+      "title": "Title",
+      "layout": "title",
+      "blocks": [
+        { "type": "heading", "level": 1, "text": "Your title" },
+        { "type": "text", "text": "Subtitle or speaker name" }
+      ],
+      "notes": "Introduce yourself."
+    },
+    {
+      "title": "First point",
+      "blocks": [
+        { "type": "heading", "text": "First point" },
+        { "type": "list", "items": ["Say one thing", "Then another"] }
+      ]
+    },
+    {
+      "title": "Thank you",
+      "layout": "center",
+      "blocks": [{ "type": "heading", "text": "Thank you" }]
+    }
+  ]
+}

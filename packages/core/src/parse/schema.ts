@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { safeUrl } from '../model/inline';
-import { checkStylePath } from '../model/stylepath';
+import { safeUrl } from '../model/inline.js';
+import { checkStylePath } from '../model/stylepath.js';
 import {
   ASPECTS,
   COUNTER_FORMATS,
@@ -8,7 +8,7 @@ import {
   LAYOUTS,
   PRINT_NOTES,
   TRANSITIONS,
-} from '../model/types';
+} from '../model/types.js';
 
 const id = z
   .string()

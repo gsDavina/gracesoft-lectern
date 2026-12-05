@@ -46,7 +46,7 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 - [x] Same-origin absolute path is accepted
 - [x] Cross-origin URL is rejected
 - [x] Protocol-relative URL (`//evil.example`) is rejected
-- [ ] Path traversal outside the project (`../../`) is rejected at build time
+- [x] Path traversal outside the project (`../../`) is rejected at build time
 
 ### Navigation order
 
@@ -148,18 +148,18 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ## M8 — CLI and multi-deck projects
 
-- [ ] `lectern dev` serves all decks and hot-reloads on deck and theme edits
-- [ ] `lectern build` outputs `dist/<slug>/` for every deck
-- [ ] `lectern build --deck <slug>` builds only that deck
-- [ ] Optional index page lists every deck with working links
-- [ ] Config cascade: deck `meta` overrides project config; slide overrides deck
-- [ ] Shared `themes/` and `assets/` resolve from any deck
-- [ ] Deck-local `assets/` take precedence over shared assets with the same name
-- [ ] `lectern new deck <name>` creates a valid deck; duplicate names are rejected
-- [ ] `lectern validate` exits non-zero on errors and zero on warnings-only
-- [ ] `lectern validate` flags a passphrase found in config or deck files
-- [ ] `lectern convert` produces a JSON deck that renders identically to the Markdown source
-- [ ] CLI help text and error messages are accurate for every command
+- [x] `lectern dev` serves all decks and hot-reloads on deck and theme edits
+- [x] `lectern build` outputs `dist/<slug>/` for every deck
+- [x] `lectern build --deck <slug>` builds only that deck
+- [x] Optional index page lists every deck with working links
+- [x] Config cascade: deck `meta` overrides project config; slide overrides deck
+- [x] Shared `themes/` and `assets/` resolve from any deck
+- [x] Deck-local `assets/` take precedence over shared assets with the same name
+- [x] `lectern new deck <name>` creates a valid deck; duplicate names are rejected
+- [x] `lectern validate` exits non-zero on errors and zero on warnings-only
+- [x] `lectern validate` flags a passphrase found in config or deck files
+- [x] `lectern convert` produces a JSON deck that renders identically to the Markdown source
+- [x] CLI help text and error messages are accurate for every command
 - [ ] Runs on Windows, macOS and Linux (CI matrix)
 
 ---
@@ -185,27 +185,27 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ### Encryption
 
-- [ ] Encrypted build output contains no plaintext slide content, titles or notes (grep test over `dist/`)
-- [ ] Correct passphrase unlocks and renders the deck
-- [ ] Wrong passphrase shows an error and reveals nothing
-- [ ] Tampered ciphertext fails to decrypt (AES-GCM authentication)
-- [ ] Each build uses a fresh random salt and IV
-- [ ] Key derivation parameters meet the chosen minimum (D5)
-- [ ] Passphrase is never written to build output, logs or source maps
-- [ ] Passphrase accepted from interactive prompt and from environment variable
-- [ ] Passphrase in deck or config files is refused at build time
+- [x] Encrypted build output contains no plaintext slide content, titles or notes (grep test over `dist/`)
+- [x] Correct passphrase unlocks and renders the deck
+- [x] Wrong passphrase shows an error and reveals nothing
+- [x] Tampered ciphertext fails to decrypt (AES-GCM authentication)
+- [x] Each build uses a fresh random salt and IV
+- [x] Key derivation parameters meet the chosen minimum (D5)
+- [x] Passphrase is never written to build output, logs or source maps
+- [x] Passphrase accepted from interactive prompt and from environment variable
+- [x] Passphrase in deck or config files is refused at build time
 
 ### Presenter and notes
 
-- [ ] Presenter window opens on an unlocked deck without a second prompt
-- [ ] `--strip-notes` output contains no notes text (grep test)
-- [ ] Audience build and presenter build can be produced from the same deck
-- [ ] Per-deck passphrase and strip-notes settings apply independently in multi-deck projects
+- [x] Presenter window opens on an unlocked deck without a second prompt
+- [x] `--strip-notes` output contains no notes text (grep test)
+- [x] Audience build and presenter build can be produced from the same deck
+- [x] Per-deck passphrase and strip-notes settings apply independently in multi-deck projects
 
 ### Unlock UX
 
-- [ ] Unlock screen is keyboard accessible and labelled
-- [ ] Repeated wrong attempts don't freeze the page
+- [x] Unlock screen is keyboard accessible and labelled
+- [x] Repeated wrong attempts don't freeze the page
 
 ---
 

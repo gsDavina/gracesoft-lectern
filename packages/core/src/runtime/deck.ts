@@ -1,11 +1,11 @@
-import { CANVAS } from '../model/defaults';
-import { inlineToText, parseInline } from '../model/inline';
-import { navOrder, type NavEntry } from '../model/nav';
-import { checkStylePath } from '../model/stylepath';
-import type { Deck as DeckModel, TransitionName } from '../model/types';
-import { createChrome, type Chrome } from './features';
-import { FragmentAnimator, Transitioner, type Direction } from './motion';
-import { h, renderPage } from './render';
+import { CANVAS } from '../model/defaults.js';
+import { inlineToText, parseInline } from '../model/inline.js';
+import { navOrder, type NavEntry } from '../model/nav.js';
+import { checkStylePath } from '../model/stylepath.js';
+import type { Deck as DeckModel, TransitionName } from '../model/types.js';
+import { createChrome, type Chrome } from './features.js';
+import { FragmentAnimator, Transitioner, type Direction } from './motion.js';
+import { h, renderPage } from './render.js';
 
 export interface DeckOptions {
   /** Listen for keyboard shortcuts on the document. Default true. */
@@ -566,13 +566,22 @@ export class Deck {
       return;
     }
     const href = new URL(res.path, this.opts.themeBase ?? this.doc.baseURI).href;
-    if (this.doc.querySelector(`link[data-gs-theme-link][href="${CSS.escape(href)}"]`)) return;
+    const existing = Array.from(
+      this.doc.querySelectorAll<HTMLLinkElement>('link[data-gs-theme-link]'),
+    ).find((l) => l.href === href);
+    if (existing) return;
     const link = h(this.doc, 'link', { rel: 'stylesheet', href, 'data-gs-theme-link': '' });
+    // Avoid a flash of the default theme while the custom stylesheet loads.
+    this.root.setAttribute('data-gs-theme-loading', '');
+    const done = () => this.root.removeAttribute('data-gs-theme-loading');
+    link.addEventListener('load', done);
     link.addEventListener('error', () => {
+      done();
       this.root.setAttribute('data-gs-theme', 'light');
       this.showError(`Theme stylesheet "${res.path}" could not be loaded; using the light theme.`);
       this.emit('themeerror', { href });
     });
+    this.win.setTimeout(done, 3000);
     this.doc.head.append(link);
   }
 

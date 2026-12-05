@@ -1,5 +1,5 @@
-import { parseInline, inlineToText } from './inline';
-import type { Block, Deck, Features, Slide } from './types';
+import { parseInline, inlineToText } from './inline.js';
+import type { Block, Deck, Features, Slide } from './types.js';
 
 function blockText(b: Block): string[] {
   switch (b.type) {

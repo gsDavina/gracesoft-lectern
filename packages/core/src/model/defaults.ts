@@ -1,4 +1,4 @@
-import type { Features, Meta } from './types';
+import type { Features, Meta } from './types.js';
 
 export const DEFAULT_META: Omit<Meta, 'title'> = {
   theme: 'light',

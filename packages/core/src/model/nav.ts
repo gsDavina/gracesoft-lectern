@@ -1,4 +1,4 @@
-import type { Position, Slide } from './types';
+import type { Position, Slide } from './types.js';
 
 export interface NavEntry extends Position {
   /** Index in the flat navigation order. */

@@ -1,8 +1,8 @@
-import { inlineToText, parseInline } from '../model/inline';
-import type { NavEntry } from '../model/nav';
-import { estimateSlideSeconds, formatDuration } from '../model/timing';
-import type { CounterFormat, Deck, FeatureKey } from '../model/types';
-import { h } from './render';
+import { inlineToText, parseInline } from '../model/inline.js';
+import type { NavEntry } from '../model/nav.js';
+import { estimateSlideSeconds, formatDuration } from '../model/timing.js';
+import type { CounterFormat, Deck, FeatureKey } from '../model/types.js';
+import { h } from './render.js';
 
 /** Effective on/off for a feature on a slide: slide setting wins over the deck (which already includes project defaults). */
 export function featureEnabled(deck: Deck, entry: NavEntry, key: FeatureKey): boolean {

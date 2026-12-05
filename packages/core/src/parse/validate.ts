@@ -1,5 +1,5 @@
-import { DEFAULT_META, mergeFeatures, type FeaturesInput } from '../model/defaults';
-import { parseInline, inlineToText, stripBom } from '../model/inline';
+import { DEFAULT_META, mergeFeatures, type FeaturesInput } from '../model/defaults.js';
+import { parseInline, inlineToText, stripBom } from '../model/inline.js';
 import {
   BLOCK_TYPES,
   type Block,
@@ -8,15 +8,15 @@ import {
   type LeafBlock,
   type Meta,
   type Slide,
-} from '../model/types';
+} from '../model/types.js';
 import {
   deckSchema,
   KNOWN_KEYS,
   type BlockInput,
   type FeaturesSchemaInput,
   type SlideInput,
-} from './schema';
-import { didYouMean } from './suggest';
+} from './schema.js';
+import { didYouMean } from './suggest.js';
 
 export interface Diagnostic {
   level: 'error' | 'warning';

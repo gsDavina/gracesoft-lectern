@@ -1,5 +1,5 @@
-import { markdownToDeckInput } from './markdown';
-import { parseJson, validateDeck, type DeckDefaults, type DeckResult } from './validate';
+import { markdownToDeckInput } from './markdown.js';
+import { parseJson, validateDeck, type DeckDefaults, type DeckResult } from './validate.js';
 
 export type DeckFormat = 'json' | 'md';
 

@@ -1,6 +1,6 @@
-import { renderInline } from '../model/inline';
-import type { NavEntry } from '../model/nav';
-import type { Block, Deck, Slide } from '../model/types';
+import { renderInline } from '../model/inline.js';
+import type { NavEntry } from '../model/nav.js';
+import type { Block, Deck, Slide } from '../model/types.js';
 
 /** Create an element with optional class and data attributes. Never touches innerHTML. */
 export function h<K extends keyof HTMLElementTagNameMap>(

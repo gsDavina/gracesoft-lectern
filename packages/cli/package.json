@@ -27,6 +27,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@gracesoft/lectern": "workspace:*"
+    "@gracesoft/lectern": "workspace:*",
+    "jiti": "^2.7.0"
   }
 }

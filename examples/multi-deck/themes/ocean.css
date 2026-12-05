@@ -1,0 +1,22 @@
+/* Shared custom theme: tokens and slot hooks only. */
+@layer gs-engine, gs-theme, gs-print, gs-print-user, gs-user;
+
+@layer gs-theme {
+  .gs-deck {
+    --gs-color-bg: #f2f8fb;
+    --gs-color-fg: #0c2733;
+    --gs-color-muted: #3d5f6e;
+    --gs-color-accent: #0b6e8a;
+    --gs-color-accent-fg: #ffffff;
+    --gs-color-surface: #e1eef4;
+    --gs-color-border: #b7d3df;
+    --gs-color-link: #0b6080;
+    --gs-color-code-bg: #0c2733;
+    --gs-color-code-fg: #e8f4f9;
+    --gs-radius-md: 18px;
+  }
+  .gs-deck .gs-slide[data-gs-slide-layout='section'] {
+    background: var(--gs-color-accent);
+    color: var(--gs-color-accent-fg);
+  }
+}

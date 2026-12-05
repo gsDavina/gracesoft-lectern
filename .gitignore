@@ -164,3 +164,5 @@ playwright-report/
 packages/cli/templates/
 packages/create-lectern/templates/
 e2e/.pages/
+examples/*/dist/
+examples/*/.lectern/

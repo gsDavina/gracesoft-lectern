@@ -1,9 +1,11 @@
-import { CANVAS } from '../model/defaults';
-import { inlineToText, parseInline } from '../model/inline';
-import { estimateSlideSeconds, formatDuration } from '../model/timing';
-import type { Deck as DeckModel } from '../model/types';
-import { Deck, type DeckPosition } from './deck';
-import { h, renderNotes } from './render';
+import { CANVAS } from '../model/defaults.js';
+import { inlineToText, parseInline } from '../model/inline.js';
+import { estimateSlideSeconds, formatDuration } from '../model/timing.js';
+import type { Deck as DeckModel } from '../model/types.js';
+import { Deck, type DeckPosition } from './deck.js';
+import { h, renderNotes } from './render.js';
+
+export type EmbeddedAssets = Record<string, { type: string; data: string }>;
 
 /**
  * Presenter view and window sync. No server: windows talk via `postMessage` (through
@@ -16,15 +18,16 @@ export const PRESENTER_PARAM = 'presenter';
 type Msg =
   | { type: 'hello'; wantModel?: boolean }
   | { type: 'state'; h: number; v: number; f: number }
-  | { type: 'model'; model: DeckModel };
+  | { type: 'model'; model: DeckModel; assets?: EmbeddedAssets };
 type Envelope = Msg & { gs: 'lectern'; key: string; id: string };
 
 export function isPresenterUrl(loc: Location): boolean {
   return new URLSearchParams(loc.search).has(PRESENTER_PARAM);
 }
 
-function deckKey(win: Window, title: string): string {
-  return `${win.location.pathname}::${title}`;
+/** Channel key: the page path (stable before an encrypted deck is unlocked, unique per deck). */
+export function deckKey(win: Window): string {
+  return `lectern:${win.location.pathname}`;
 }
 
 let counter = 0;
@@ -126,6 +129,8 @@ function follow(deck: Deck, channel: SyncChannel): () => void {
 export interface AudienceSyncOptions {
   /** Supplies the (possibly decrypted) model to the presenter window on request. */
   model?: DeckModel;
+  /** Embedded (decrypted) images to hand to the presenter window with the model. */
+  assets?: EmbeddedAssets;
   /** Presenter URL; defaults to the current page with `?presenter`. */
   presenterUrl?: string;
 }
@@ -135,7 +140,7 @@ export function audienceSync(options: AudienceSyncOptions = {}) {
   return (deck: Deck): (() => void) => {
     const win = deck.win;
     const doc = deck.doc;
-    const channel = new SyncChannel(win, deckKey(win, deck.model.meta.title));
+    const channel = new SyncChannel(win, deckKey(win));
     const stopFollow = follow(deck, channel);
 
     let opened: Window | null = null;
@@ -146,7 +151,10 @@ export function audienceSync(options: AudienceSyncOptions = {}) {
       channel.send({ type: 'state', h: p.h, v: p.v, f: p.f });
       // Hand the model only to the presenter window this page opened (never via BroadcastChannel).
       if (m.wantModel && opened && source === opened) {
-        channel.send({ type: 'model', model: options.model ?? deck.model }, { broadcast: false });
+        channel.send(
+          { type: 'model', model: options.model ?? deck.model, assets: options.assets },
+          { broadcast: false },
+        );
       }
     });
 
@@ -367,7 +375,7 @@ export function mountPresenter(
     tick();
   };
 
-  const channel = new SyncChannel(win, deckKey(win, model.meta.title));
+  const channel = new SyncChannel(win, deckKey(win));
   channel.peer = (win.opener as Window | null) ?? null;
   const stopFollow = follow(current, channel);
   const prevHook = current.onStateChange;

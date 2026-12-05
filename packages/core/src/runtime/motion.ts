@@ -1,5 +1,5 @@
 import { animate } from 'motion/mini';
-import type { TransitionName } from '../model/types';
+import type { TransitionName } from '../model/types.js';
 
 export type Direction = 'left' | 'right' | 'up' | 'down';
 

@@ -172,14 +172,14 @@
 
 **Goal:** One repo, many decks, one command set.
 
-- [ ] Project structure: `lectern.config.ts`, `themes/`, `assets/`, `decks/<slug>/`
-- [ ] Config cascade: project config → deck `meta` → per-slide settings
-- [ ] `lectern dev` (Vite, hot reload)
-- [ ] `lectern build` (all decks) and `lectern build --deck <slug>`
-- [ ] Output to `dist/<slug>/`, plus an optional generated deck index page
-- [ ] `lectern new deck <name> [--template <name>]`
-- [ ] `lectern validate` (schema, style path rules, remote URL warnings, secrets in config)
-- [ ] `lectern convert <deck.md>` (one-way Markdown → JSON upgrade)
+- [x] Project structure: `lectern.config.ts`, `themes/`, `assets/`, `decks/<slug>/`
+- [x] Config cascade: project config → deck `meta` → per-slide settings
+- [x] `lectern dev` (hot reload; own static server + SSE instead of Vite — see 03-progress.md)
+- [x] `lectern build` (all decks) and `lectern build --deck <slug>`
+- [x] Output to `dist/<slug>/`, plus an optional generated deck index page
+- [x] `lectern new deck <name> [--template <name>]`
+- [x] `lectern validate` (schema, style path rules, remote URL warnings, secrets in config)
+- [x] `lectern convert <deck.md>` (one-way Markdown → JSON upgrade)
 
 **Exit criteria:** A three-deck example project builds, validates and serves with shared and overridden themes.
 
@@ -206,13 +206,13 @@
 
 **Goal:** Real confidentiality for decks on static hosting.
 
-- [ ] Build-time encryption of the deck payload with AES-GCM
-- [ ] Key derived from the passphrase (D5)
-- [ ] In-browser unlock screen; decrypt with WebCrypto
-- [ ] Passphrase supplied via prompt or environment variable only — never in deck files or config
-- [ ] Presenter window reuses the unlocked deck via `window.opener` (no second prompt)
-- [ ] `--strip-notes` / audience build removes speaker notes from the output
-- [ ] Per-deck settings in multi-deck projects
+- [x] Build-time encryption of the deck payload with AES-GCM
+- [x] Key derived from the passphrase (D5)
+- [x] In-browser unlock screen; decrypt with WebCrypto
+- [x] Passphrase supplied via prompt or environment variable only — never in deck files or config
+- [x] Presenter window reuses the unlocked deck via `window.opener` (no second prompt)
+- [x] `--strip-notes` / audience build removes speaker notes from the output
+- [x] Per-deck settings in multi-deck projects
 
 **Exit criteria:** Encrypted output reveals no slide content, notes or titles without the passphrase.
 

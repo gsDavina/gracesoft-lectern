@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../../packages/core/dist/schema.json",
+  "version": 1,
+  "meta": { "title": "Building Lectern", "theme": "themes/ocean.css", "transition": "slide" },
+  "features": { "timing": true, "progress": { "hideOnFirst": true } },
+  "slides": [
+    {
+      "title": "Building Lectern",
+      "layout": "title",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "assets/lectern.svg",
+          "alt": "GraceSoft Lectern logo",
+          "fit": "contain"
+        },
+        { "type": "heading", "level": 1, "text": "Building **Lectern**" },
+        { "type": "text", "text": "Slides as data, security as a feature." }
+      ],
+      "notes": "Welcome. This deck is itself built with Lectern."
+    },
+    {
+      "title": "Why",
+      "blocks": [
+        { "type": "heading", "text": "Why another slide engine?" },
+        {
+          "type": "list",
+          "fragments": true,
+          "items": [
+            "Decks are **data**: JSON or Markdown",
+            "No HTML in content, ever",
+            "Runs under a strict CSP"
+          ]
+        }
+      ],
+      "notes": "Reveal each point."
+    },
+    {
+      "title": "Architecture",
+      "layout": "section",
+      "transition": "zoom",
+      "blocks": [{ "type": "heading", "level": 1, "text": "Architecture" }],
+      "children": [
+        {
+          "title": "One model",
+          "blocks": [
+            { "type": "heading", "text": "One deck model" },
+            {
+              "type": "columns",
+              "columns": [
+                [
+                  { "type": "heading", "level": 3, "text": "Inputs" },
+                  { "type": "list", "items": ["deck.json", "deck.md"] }
+                ],
+                [
+                  { "type": "heading", "level": 3, "text": "Output" },
+                  { "type": "list", "items": ["Normalised model", "Static HTML"] }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Code",
+          "blocks": [
+            { "type": "heading", "text": "The runtime API" },
+            {
+              "type": "code",
+              "lang": "ts",
+              "code": "import { Deck } from '@gracesoft/lectern';\n\nconst deck = new Deck(el, model);\ndeck.on('slidechanged', ({ position }) => console.log(position));"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Quote",
+      "transition": "fade",
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "Simplicity is prerequisite for reliability.",
+          "cite": "Edsger W. Dijkstra"
+        }
+      ]
+    },
+    {
+      "title": "Thanks",
+      "layout": "center",
+      "blocks": [{ "type": "heading", "level": 1, "text": "Thank you" }]
+    }
+  ]
+}

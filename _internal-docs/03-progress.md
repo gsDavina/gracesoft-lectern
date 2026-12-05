@@ -14,9 +14,9 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 | M5 Features | ✅ Done | |
 | M6 Presenter | ✅ Done | |
 | M7 Print | ✅ Done | |
-| M8 CLI | ⏳ | |
+| M8 CLI | ✅ Done | cross-OS CI run pending |
 | M9 Scaffolder | ⏳ | |
-| M10 Encryption | ⏳ | |
+| M10 Encryption | ✅ Done | |
 | M11 Hardening / 1.0 | ⏳ | |
 
 ## Items that need the owner (cannot be done from the codebase)
@@ -138,3 +138,36 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 - `boot.ts` detects `?presenter` and mounts the presenter view; otherwise it mounts the deck plus `audienceSync`.
 
 **Tests:** `e2e/presenter.spec.ts` (8). Covers key and button open, both-way sync including fragments, next preview through children, escaped notes, clock/timer/pause/reset/pace (Playwright fake clock), close/reopen resync, blocked popup, and `file://`. `packages/core/test/shared-resolver.test.ts` proves the renderer, print order, counter and presenter preview share `navOrder()`.
+
+---
+
+## M8 — CLI and multi-deck projects · M10 — Passphrase protection and audience builds
+
+**Done**
+
+- `packages/cli` (`lectern` bin):
+  - `config.ts`: `lectern.config.{ts,mts,js,mjs,json}`, with TS loaded via `jiti`. `defineConfig`, `meta`/`features` project defaults, per-deck `decks.<slug>.{encrypt, stripNotes, passphraseEnv}`, `csp`, `index`, `outDir`, `decksDir`.
+  - `project.ts`: deck discovery (`decks/<slug>/deck.json|deck.md`). `resolveDeckPath()` checks deck-local first, then project-shared, and rejects traversal (`../`) and paths outside the project. `checkDeck()` reports missing themes, missing images and remote images.
+  - `build.ts`: per deck, copies shared `assets/` and `themes/`, then deck-local files on top (deck wins). Writes `index.html` (strict CSP meta, no inline JS/CSS, JSON data block with `<`/`>`/`&`/U+2028/2029 escaped), `lectern.js`, `lectern.css` and `page.css`. Optional `dist/index.html` + `index.css`. `--deck`, `--out`, `--strip-notes`, `--encrypt`, `--no-index`.
+  - `validate`: schema, paths, theme lint, WCAG contrast of custom themes, remote URLs, and secrets in config/deck files (`passphrase`, `password`, `api_key`, …). Exit 1 on errors, 0 on warnings.
+  - `new deck`: slugified name, from `templates/<name>/deck.json`, JSON (with `$schema` → `node_modules/@gracesoft/lectern/dist/schema.json`) or Markdown via the new `deckToMarkdown()` serializer in core. Refuses duplicates.
+  - `convert`: Markdown → JSON (raw input plus `$schema`). Refuses to overwrite without `--force`.
+  - `dev`: builds to `.lectern/dev`, serves with the production CSP *header*, watches decks/themes/assets/config (recursive `fs.watch`, debounced), and live-reloads via SSE (`/__lectern/events` plus an external `/__lectern/reload.js`, so still no inline script).
+- `@gracesoft/lectern/crypto`: AES-256-GCM, PBKDF2-HMAC-SHA-256 with 600k iterations (min enforced on both encrypt and decrypt), fresh 16-byte salt and 12-byte IV per build, WebCrypto only (D5 resolved: PBKDF2).
+- Encrypted builds: the payload is `{ deck, assets }`. Slide images are embedded in the ciphertext and become `blob:` URLs after unlock (CSP `img-src 'self' blob:`). The page title is "Protected deck", the index shows only the slug, and no asset files are shipped (only themes).
+- Runtime unlock screen (`runtime/unlock.ts`): labelled form, async decrypt (never freezes), attempt counter, `aria-invalid`, focus management.
+- Presenter: `?presenter` on an encrypted deck first asks the opener for the decrypted bundle (`postMessage` to the window that opened it only, never BroadcastChannel), so there is no second prompt. Opened directly, it shows the unlock screen.
+- Passphrase sources: `passphraseEnv` → `LECTERN_PASSPHRASE_<SLUG>` → `LECTERN_PASSPHRASE` → hidden interactive prompt (asked twice, ≥ 8 chars). It is refused if it appears in config or deck files and is never logged.
+- `examples/multi-deck`: three decks (JSON keynote with a shared custom theme override, Markdown lightning talk inheriting the project theme, encrypted deck with an image). Built by the real CLI in Playwright global setup.
+- Core `.d.ts` now uses `.js` relative specifiers, so NodeNext consumers (including the CLI) resolve the types.
+- Docs: `docs/cli.md`, `docs/security.md`.
+
+**Tests:** `packages/cli/test/cli.test.ts` (18, including dev hot reload through the SSE stream), `packages/cli/test/encrypt.test.ts` (10, with grep over `dist/` for titles, text, notes and image names), `packages/core/test/crypto.test.ts` (6), `e2e/examples.spec.ts` (7: index links, theme override, unlock UX, wrong/repeated attempts, blob images, presenter without a second prompt, `file://` with CSP meta). Totals: 107 unit + 63 e2e.
+
+**Decisions / deviations**
+
+- `lectern dev` uses a small Node server + SSE rather than Vite. Built decks are static, CSP-strict pages that need no bundling, so Vite added weight without benefit. Dev serves the *exact* production output with the production CSP. Revisit if HMR of themes without full reload is wanted.
+- D5 resolved: PBKDF2-SHA-256, 600k iterations.
+- The secret scanner matches specific key names (`passphrase`, `password`, `client_secret`, `api_key`, …), not bare `secret`, so a deck slug `secret` isn't a false positive.
+
+**Open:** "Runs on Windows, macOS and Linux" is configured as a CI matrix, but only Windows has been verified locally. It needs a green CI run.
