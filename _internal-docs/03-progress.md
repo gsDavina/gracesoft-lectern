@@ -9,13 +9,13 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 | M0 Foundations | ✅ Done (owner items open) | npm org / GitHub org / domain need the owner |
 | M1 Deck model | ✅ Done | traversal check lands with the CLI (M8) |
 | M2 Renderer | ✅ Done | |
-| M3 Theming | ✅ Done | template × theme visuals after M9 |
+| M3 Theming | ✅ Done | template × theme visual baselines added in M9 |
 | M4 Transitions | ✅ Done | |
 | M5 Features | ✅ Done | |
 | M6 Presenter | ✅ Done | |
 | M7 Print | ✅ Done | |
 | M8 CLI | ✅ Done | cross-OS CI run pending |
-| M9 Scaffolder | ⏳ | |
+| M9 Scaffolder | ✅ Done | |
 | M10 Encryption | ✅ Done | |
 | M11 Hardening / 1.0 | ⏳ | |
 
@@ -171,3 +171,53 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 - The secret scanner matches specific key names (`passphrase`, `password`, `client_secret`, `api_key`, …), not bare `secret`, so a deck slug `secret` isn't a false positive.
 
 **Open:** "Runs on Windows, macOS and Linux" is configured as a CI matrix, but only Windows has been verified locally. It needs a green CI run.
+
+## M9 — Scaffolder (`create-lectern`)
+
+**Done**
+
+- `templates/`: `blank`, `conference-talk`, `lightning-talk`, `pitch-deck` (+ `tokens.css`), `workshop` (nested modules, per-slide durations), `product-demo`, `sermon` (+ `tokens.css`).
+  - All templates are data only.
+  - The CLI copies them into its package at build time.
+  - The scaffolder reuses the CLI's `templateDeck`/`templatesDir`. create-lectern depends on `@gracesoft/lectern-cli`, which the generated project needs anyway.
+- `packages/create-lectern`:
+  - Interactive flow via `@clack/prompts`: name → template → theme → JSON/MD → toggles → install? → git?
+    - Every answer is also a flag (`--template --theme --format --features --install/--no-install --git/--no-git --yes --force`).
+    - Prompts sit behind a `Prompter` interface and commands behind a `Runner`, so both are tested without a TTY.
+  - `projectFiles()` is pure. It produces:
+    - package.json with dev/build/validate scripts and `^version` devDependencies on core and CLI.
+    - `lectern.config.ts` with a type-only import and `satisfies LecternConfig`.
+    - `decks/main/deck.json` with `$schema`, or `deck.md`.
+    - `.gitignore` (`node_modules/ dist/ .lectern/ .env .env.*`).
+    - README.
+    - `themes/tokens.css` when the template has tokens.
+  - The package manager comes from `npm_config_user_agent` (npm/pnpm/yarn/bun). It is used for install and for the next-steps hint.
+  - Git: probes with `git --version`, then runs `init`, `add` and `commit` quietly. It never runs `remote` or `push`. Missing git or a failed commit (no user.name) produces a notice, not a failure.
+  - Target directory and exit codes:
+    - A non-empty target (ignoring `.git` and OS clutter) is confirmed in interactive runs. In non-interactive runs it is an error (exit 1) unless `--force` is given.
+    - Usage errors exit 2.
+    - Cancelling exits 130 and writes nothing.
+- Fixed a real, flaky bug that the full e2e run found.
+  - Rapid navigation skips View Transitions, and the skipped transition's `ready` promise was rejected without a handler. This logged "AbortError: Transition was skipped" to the console.
+  - `Transitioner` now handles `ready` and `updateCallbackDone`.
+
+**Tests**
+
+- `packages/create-lectern/test/create.test.ts` (70):
+  - All 42 template × theme × format combinations scaffold, then pass the real `lectern validate` and `lectern build`.
+  - Interactive answers produce the same output as flags (byte-identical trees).
+  - Package manager detection, `$schema`, `.gitignore`, quoting, tokens and toggles.
+  - Git yes, no and missing, plus a real git run that leaves no remote.
+  - Non-empty directory (refuse, ask, `--force`), usage errors, cancel, `--yes` defaults.
+  - Static data-only check of every template.
+- `e2e/templates.spec.ts` (21): visual baselines for every template × built-in theme (title slide and slide 2).
+  - Baselines are per platform under `e2e/__screenshots__`.
+  - `updateSnapshots: 'missing'` records them on a platform that has none yet (Linux/macOS CI) instead of failing.
+- Totals: 177 unit, 84 e2e.
+
+**Decisions / deviations**
+
+- The project's single deck is named `main`. Adding more with `lectern new deck` then gives a consistent multi-deck layout from day one.
+- When `--features` is omitted, the template's own toggles are kept (e.g. `sermon` hides the counter). The interactive multiselect starts with the template's effective toggles selected.
+- Template `tokens.css` is copied to `themes/tokens.css` but not wired in. It only adjusts sizes, and pointing `meta.theme` at it would drop the chosen built-in palette. The project README explains how to opt in.
+- Yarn is detected too (not required by the checklist).

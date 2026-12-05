@@ -1,5 +1,13 @@
 # CLI (`@gracesoft/lectern-cli`)
 
+Start a new project with the scaffolder (see [create-lectern](../packages/create-lectern/README.md)):
+
+```sh
+npm create lectern@latest my-talks
+```
+
+Or add the CLI to an existing project:
+
 ```sh
 npm i -D @gracesoft/lectern-cli
 npx lectern help

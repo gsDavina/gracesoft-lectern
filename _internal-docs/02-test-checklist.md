@@ -79,7 +79,7 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ## M3 — Theming
 
-- [ ] Each built-in theme renders every template correctly (visual regression snapshots)
+- [x] Each built-in theme renders every template correctly (visual regression snapshots)
 - [x] Changing a token updates the expected elements only
 - [x] A theme attempting to set canvas size, position or transform has no effect (engine layer wins)
 - [x] Slot-hook styling applies to the intended blocks only
@@ -166,18 +166,18 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ## M9 — Scaffolder (`create-lectern`)
 
-- [ ] Interactive flow completes with defaults
-- [ ] Every template × theme × format (JSON/Markdown) combination scaffolds, builds and validates
-- [ ] Non-interactive flags produce the same output as the interactive flow
-- [ ] Correct package manager is detected and used (npm, pnpm, bun)
-- [ ] Generated files include a valid `$schema` reference
-- [ ] `.gitignore` contains `node_modules/`, `dist/` and `.env`
-- [ ] Git init: repository created and initial commit made when chosen
-- [ ] Git init declined: no `.git` directory
-- [ ] Git not installed: scaffolder continues with a clear notice
-- [ ] No git remote is ever created
-- [ ] Scaffolding into a non-empty directory asks before overwriting
-- [ ] Templates contain no scripts or HTML (static check over `templates/`)
+- [x] Interactive flow completes with defaults
+- [x] Every template × theme × format (JSON/Markdown) combination scaffolds, builds and validates
+- [x] Non-interactive flags produce the same output as the interactive flow
+- [x] Correct package manager is detected and used (npm, pnpm, bun)
+- [x] Generated files include a valid `$schema` reference
+- [x] `.gitignore` contains `node_modules/`, `dist/` and `.env`
+- [x] Git init: repository created and initial commit made when chosen
+- [x] Git init declined: no `.git` directory
+- [x] Git not installed: scaffolder continues with a clear notice
+- [x] No git remote is ever created
+- [x] Scaffolding into a non-empty directory asks before overwriting
+- [x] Templates contain no scripts or HTML (static check over `templates/`)
 
 ---
 

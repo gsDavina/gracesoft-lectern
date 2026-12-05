@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Conference talk",
+    "transition": "slide"
+  },
+  "features": {
+    "timing": {
+      "enabled": true,
+      "wordsPerMinute": 130,
+      "secondsPerSlide": 45
+    },
+    "counter": {
+      "format": "h/total"
+    }
+  },
+  "slides": [
+    {
+      "title": "Title",
+      "layout": "title",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Talk title"
+        },
+        {
+          "type": "text",
+          "text": "Your name · Event · Date"
+        }
+      ],
+      "notes": "Introduce yourself in one sentence."
+    },
+    {
+      "title": "Agenda",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Agenda"
+        },
+        {
+          "type": "list",
+          "items": ["The problem", "What we tried", "What worked", "What you can use today"],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "title": "The problem",
+      "layout": "section",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "The problem"
+        }
+      ],
+      "children": [
+        {
+          "title": "Context",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Context"
+            },
+            {
+              "type": "text",
+              "text": "Set the scene: who has this problem, and why it matters **now**."
+            }
+          ]
+        },
+        {
+          "title": "Evidence",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Evidence"
+            },
+            {
+              "type": "list",
+              "items": ["A number that surprises", "A short anecdote", "A quote from a user"],
+              "fragments": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What worked",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What worked"
+        },
+        {
+          "type": "columns",
+          "columns": [
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "Before"
+              },
+              {
+                "type": "list",
+                "items": ["Slow", "Manual", "Fragile"]
+              }
+            ],
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "After"
+              },
+              {
+                "type": "list",
+                "items": ["Fast", "Automated", "Tested"]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Demo",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Show, don’t tell"
+        },
+        {
+          "type": "code",
+          "lang": "ts",
+          "code": "const deck = new Deck(el, model);\ndeck.next();"
+        }
+      ],
+      "notes": "Switch to the demo; have a recording as backup."
+    },
+    {
+      "title": "Takeaways",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Three takeaways"
+        },
+        {
+          "type": "list",
+          "items": ["One idea per slide", "Data over decoration", "Practise out loud"],
+          "fragments": true
+        }
+      ]
+    },
+    {
+      "title": "Thanks",
+      "layout": "center",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Thank you"
+        },
+        {
+          "type": "text",
+          "text": "Slides: example.com/talk · @you"
+        }
+      ]
+    }
+  ]
+}

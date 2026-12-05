@@ -18,15 +18,41 @@ export default async function globalSetup(): Promise<void> {
     if (!/\.(json|md)$/.test(f)) continue;
     const res = model.parseDeck(readFileSync(resolve(here, 'decks', f), 'utf8'), { filename: f });
     if (!res.ok) throw new Error(`${f}: ${JSON.stringify(res.errors)}`);
-    const json = JSON.stringify(res.deck).replace(/</g, '\\u003c');
-    const name = f.replace(/\.(json|md)$/, '');
-    writeFileSync(
-      resolve(out, `${name}.html`),
-      `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>deck</title><link rel="stylesheet" href="lectern.css"><link rel="stylesheet" href="page.css"></head><body><main id="gs-root"></main><script type="application/json" id="gs-deck">${json}</script><script src="lectern.js"></script></body></html>`,
-    );
+    writePage(out, f.replace(/\.(json|md)$/, ''), res.deck);
   }
   writeFileSync(resolve(out, 'page.css'), 'html,body{margin:0;height:100%;background:#000}\n');
+  writeTemplatePages(out, model);
   await buildExamples();
+}
+
+/** Writes a deck page that loads the shared runtime and stylesheet. */
+function writePage(out: string, name: string, deck: unknown): void {
+  const json = JSON.stringify(deck).replace(/</g, '\\u003c');
+  writeFileSync(
+    resolve(out, `${name}.html`),
+    `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>deck</title><link rel="stylesheet" href="lectern.css"><link rel="stylesheet" href="page.css"></head><body><main id="gs-root"></main><script type="application/json" id="gs-deck">${json}</script><script src="lectern.js"></script></body></html>`,
+  );
+}
+
+/** One page per starter template × built-in theme, for visual regression. */
+function writeTemplatePages(out: string, model: any): void {
+  const here = resolve(fileURLToPath(new URL('.', import.meta.url)));
+  const templates = resolve(here, '../templates');
+  for (const t of readdirSync(templates)) {
+    let text: string;
+    try {
+      text = readFileSync(resolve(templates, t, 'deck.json'), 'utf8');
+    } catch {
+      continue;
+    }
+    for (const theme of model.BUILTIN_THEMES as string[]) {
+      const input = JSON.parse(text);
+      input.meta = { ...input.meta, theme };
+      const res = model.parseDeck(JSON.stringify(input), { format: 'json' });
+      if (!res.ok) throw new Error(`template ${t}: ${JSON.stringify(res.errors)}`);
+      writePage(out, `tpl-${t}-${theme}`, res.deck);
+    }
+  }
 }
 
 export const EXAMPLE_PASSPHRASE = 'example passphrase';

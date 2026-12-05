@@ -8,7 +8,12 @@ export function prefersReducedMotion(win: Window): boolean {
 }
 
 type VTDocument = Document & {
-  startViewTransition?: (cb: () => void) => { finished: Promise<void>; skipTransition(): void };
+  startViewTransition?: (cb: () => void) => {
+    finished: Promise<void>;
+    ready?: Promise<void>;
+    updateCallbackDone?: Promise<void>;
+    skipTransition(): void;
+  };
 };
 
 /**
@@ -36,6 +41,9 @@ export class Transitioner {
     html.setAttribute('data-gs-dir', dir);
     const vt = doc.startViewTransition(update);
     this.current = vt;
+    // Skipping a transition (rapid navigation) rejects `ready`; that is expected, not an error.
+    vt.ready?.catch(() => {});
+    vt.updateCallbackDone?.catch(() => {});
     vt.finished
       .catch(() => {})
       .finally(() => {

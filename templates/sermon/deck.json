@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Sermon",
+    "transition": "fade"
+  },
+  "features": {
+    "counter": false,
+    "progress": false,
+    "timing": {
+      "enabled": true,
+      "wordsPerMinute": 140,
+      "secondsPerSlide": 90
+    }
+  },
+  "slides": [
+    {
+      "title": "Title",
+      "layout": "title",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Sermon title"
+        },
+        {
+          "type": "text",
+          "text": "Scripture reference · Speaker · Date"
+        }
+      ]
+    },
+    {
+      "title": "Reading",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Reading"
+        },
+        {
+          "type": "quote",
+          "text": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+          "cite": "John 1:1"
+        }
+      ],
+      "notes": "Read slowly; pause after the reading."
+    },
+    {
+      "title": "Main idea",
+      "layout": "center",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The big idea"
+        },
+        {
+          "type": "text",
+          "text": "One sentence the congregation can take home."
+        }
+      ]
+    },
+    {
+      "title": "Point 1",
+      "layout": "section",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "1. First point"
+        }
+      ],
+      "children": [
+        {
+          "title": "Explain",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Explain"
+            },
+            {
+              "type": "text",
+              "text": "What the text says."
+            }
+          ]
+        },
+        {
+          "title": "Illustrate",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Illustrate"
+            },
+            {
+              "type": "text",
+              "text": "A story or image that makes it concrete."
+            }
+          ]
+        },
+        {
+          "title": "Apply",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Apply"
+            },
+            {
+              "type": "text",
+              "text": "What it means for us this week."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Point 2",
+      "layout": "section",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "2. Second point"
+        }
+      ],
+      "children": [
+        {
+          "title": "Explain",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Explain"
+            },
+            {
+              "type": "text",
+              "text": "What the text says."
+            }
+          ]
+        },
+        {
+          "title": "Apply",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Apply"
+            },
+            {
+              "type": "text",
+              "text": "What it means for us this week."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Response",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Response"
+        },
+        {
+          "type": "list",
+          "items": ["Reflect", "Pray", "Act"],
+          "fragments": true
+        }
+      ]
+    },
+    {
+      "title": "Blessing",
+      "layout": "center",
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "The Lord bless you and keep you.",
+          "cite": "Numbers 6:24"
+        }
+      ]
+    }
+  ]
+}

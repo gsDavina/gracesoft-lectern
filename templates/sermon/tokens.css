@@ -1,0 +1,10 @@
+/* Optional tokens for the sermon template (data only): larger, calmer type. */
+@layer gs-engine, gs-theme, gs-print, gs-print-user, gs-user;
+
+@layer gs-theme {
+  .gs-deck {
+    --gs-font-size-base: 52px;
+    --gs-line-height: 1.5;
+    --gs-transition-duration: 700ms;
+  }
+}

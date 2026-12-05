@@ -6,6 +6,10 @@ export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,
   fullyParallel: true,
+  // Visual baselines are per platform; a platform without baselines records them instead of failing.
+  updateSnapshots: 'missing',
+  snapshotPathTemplate:
+    '{testDir}/__screenshots__/{testFilePath}/{projectName}-{platform}/{arg}{ext}',
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   globalSetup: './e2e/global-setup.ts',
   use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure' },

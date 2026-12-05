@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Pitch deck",
+    "transition": "slide",
+    "aspect": "16:9"
+  },
+  "features": {
+    "counter": {
+      "format": "h/total"
+    },
+    "sectionLabel": false
+  },
+  "slides": [
+    {
+      "title": "Company",
+      "layout": "title",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Company name"
+        },
+        {
+          "type": "text",
+          "text": "One-line description of what you do"
+        }
+      ]
+    },
+    {
+      "title": "Problem",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Problem"
+        },
+        {
+          "type": "list",
+          "items": ["Who hurts", "How much it costs them", "Why existing options fail"]
+        }
+      ]
+    },
+    {
+      "title": "Solution",
+      "layout": "split",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Solution"
+        },
+        {
+          "type": "text",
+          "text": "What you built and why it is **10× better**."
+        },
+        {
+          "type": "list",
+          "items": ["Key benefit one", "Key benefit two"]
+        }
+      ]
+    },
+    {
+      "title": "Market",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Market"
+        },
+        {
+          "type": "columns",
+          "columns": [
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "TAM"
+              },
+              {
+                "type": "text",
+                "text": "$—B"
+              }
+            ],
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "SAM"
+              },
+              {
+                "type": "text",
+                "text": "$—M"
+              }
+            ],
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "SOM"
+              },
+              {
+                "type": "text",
+                "text": "$—M"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Traction",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Traction"
+        },
+        {
+          "type": "list",
+          "items": ["Customers", "Revenue", "Growth rate"],
+          "fragments": true
+        }
+      ]
+    },
+    {
+      "title": "Business model",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Business model"
+        },
+        {
+          "type": "text",
+          "text": "How you make money, pricing, unit economics."
+        }
+      ]
+    },
+    {
+      "title": "Team",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Team"
+        },
+        {
+          "type": "list",
+          "items": ["Founder — relevant superpower", "Founder — relevant superpower"]
+        }
+      ]
+    },
+    {
+      "title": "Ask",
+      "layout": "center",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "The ask"
+        },
+        {
+          "type": "text",
+          "text": "Raising $— to reach — by —."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Workshop",
+    "transition": "slide"
+  },
+  "features": {
+    "counter": {
+      "format": "h.v/total"
+    },
+    "timing": {
+      "enabled": true,
+      "secondsPerSlide": 120
+    }
+  },
+  "slides": [
+    {
+      "title": "Welcome",
+      "layout": "title",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Workshop title"
+        },
+        {
+          "type": "text",
+          "text": "Facilitator · Duration · Prerequisites"
+        }
+      ]
+    },
+    {
+      "title": "Goals",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "By the end you will…"
+        },
+        {
+          "type": "list",
+          "items": ["Understand the core idea", "Build a working example", "Know where to go next"],
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "title": "Module 1",
+      "layout": "section",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Module 1: Foundations"
+        }
+      ],
+      "children": [
+        {
+          "title": "Concept",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Concept"
+            },
+            {
+              "type": "text",
+              "text": "Explain the idea with a picture or analogy."
+            }
+          ]
+        },
+        {
+          "title": "Exercise 1",
+          "duration": 600,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Exercise 1 (10 min)"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Open the starter files",
+                "Complete the TODOs",
+                "Compare with your neighbour"
+              ],
+              "ordered": true
+            }
+          ],
+          "notes": "Walk the room. Note common mistakes."
+        },
+        {
+          "title": "Debrief",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Debrief"
+            },
+            {
+              "type": "quote",
+              "text": "What surprised you?",
+              "cite": "Discussion prompt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Module 2",
+      "layout": "section",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Module 2: Practice"
+        }
+      ],
+      "children": [
+        {
+          "title": "Example",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Worked example"
+            },
+            {
+              "type": "code",
+              "lang": "sh",
+              "code": "lectern new deck my-talk\nlectern dev"
+            }
+          ]
+        },
+        {
+          "title": "Exercise 2",
+          "duration": 900,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Exercise 2 (15 min)"
+            },
+            {
+              "type": "text",
+              "text": "Build your own version from scratch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wrap-up",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Wrap-up"
+        },
+        {
+          "type": "list",
+          "items": ["What we covered", "Resources", "Feedback form"]
+        }
+      ]
+    }
+  ]
+}

@@ -189,14 +189,14 @@
 
 **Goal:** Astro/Vite-style onboarding.
 
-- [ ] Interactive flow: project name → starter template → theme → JSON or Markdown → toggles → install dependencies? → initialise git?
-- [ ] Non-interactive flags for CI and scripting
-- [ ] Detect the package manager that launched it (npm, pnpm, bun)
-- [ ] Generated files include the `$schema` reference
-- [ ] `.gitignore` includes `node_modules/`, `dist/`, `.env`
-- [ ] Optional initial commit; never creates a remote
-- [ ] Starter templates: conference talk, lightning talk, pitch deck, workshop/lesson, product demo, sermon
-- [ ] Templates are data only (deck file plus optional tokens); no scripts or HTML
+- [x] Interactive flow: project name → starter template → theme → JSON or Markdown → toggles → install dependencies? → initialise git?
+- [x] Non-interactive flags for CI and scripting
+- [x] Detect the package manager that launched it (npm, pnpm, bun)
+- [x] Generated files include the `$schema` reference
+- [x] `.gitignore` includes `node_modules/`, `dist/`, `.env`
+- [x] Optional initial commit; never creates a remote
+- [x] Starter templates: conference talk, lightning talk, pitch deck, workshop/lesson, product demo, sermon
+- [x] Templates are data only (deck file plus optional tokens); no scripts or HTML
 
 **Exit criteria:** Every template × theme combination scaffolds, builds and passes `validate` with zero edits.
 

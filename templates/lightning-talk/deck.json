@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Lightning talk",
+    "transition": "fade"
+  },
+  "features": {
+    "timing": {
+      "enabled": true,
+      "secondsPerSlide": 30
+    },
+    "progress": {
+      "hideOnFirst": true
+    }
+  },
+  "slides": [
+    {
+      "title": "Title",
+      "layout": "title",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "One big idea"
+        },
+        {
+          "type": "text",
+          "text": "Five minutes. No more."
+        }
+      ]
+    },
+    {
+      "title": "Hook",
+      "layout": "center",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why should anyone care?"
+        }
+      ]
+    },
+    {
+      "title": "Idea",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The idea"
+        },
+        {
+          "type": "text",
+          "text": "Say it in one sentence. Then say it again, simpler."
+        }
+      ]
+    },
+    {
+      "title": "Proof",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Proof"
+        },
+        {
+          "type": "list",
+          "items": ["One example", "One number"]
+        }
+      ]
+    },
+    {
+      "title": "Ask",
+      "layout": "center",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Try it this week"
+        },
+        {
+          "type": "text",
+          "text": "example.com/idea"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Product demo",
+    "transition": "zoom"
+  },
+  "features": {
+    "progress": {
+      "hideOnFirst": true
+    }
+  },
+  "slides": [
+    {
+      "title": "Product",
+      "layout": "title",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Product name"
+        },
+        {
+          "type": "text",
+          "text": "Release or version · Date"
+        }
+      ]
+    },
+    {
+      "title": "Who it is for",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Who it’s for"
+        },
+        {
+          "type": "text",
+          "text": "Describe the user and the job they need done."
+        }
+      ]
+    },
+    {
+      "title": "Walkthrough",
+      "layout": "section",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Walkthrough"
+        }
+      ],
+      "children": [
+        {
+          "title": "Step 1",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Step 1: Set up"
+            },
+            {
+              "type": "code",
+              "lang": "sh",
+              "code": "npm create lectern@latest"
+            }
+          ]
+        },
+        {
+          "title": "Step 2",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Step 2: Write"
+            },
+            {
+              "type": "text",
+              "text": "Edit `decks/<name>/deck.json` and watch it reload."
+            }
+          ]
+        },
+        {
+          "title": "Step 3",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Step 3: Ship"
+            },
+            {
+              "type": "code",
+              "lang": "sh",
+              "code": "npx lectern build"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What’s new",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What’s new"
+        },
+        {
+          "type": "list",
+          "items": ["Feature one", "Feature two", "Fixes and polish"],
+          "fragments": true
+        }
+      ]
+    },
+    {
+      "title": "Try it",
+      "layout": "center",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Try it today"
+        },
+        {
+          "type": "text",
+          "text": "example.com/product"
+        }
+      ]
+    }
+  ]
+}

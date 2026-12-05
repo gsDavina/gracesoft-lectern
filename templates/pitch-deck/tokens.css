@@ -1,0 +1,10 @@
+/* Optional tokens for the pitch-deck template (data only). */
+@layer gs-engine, gs-theme, gs-print, gs-print-user, gs-user;
+
+@layer gs-theme {
+  .gs-deck {
+    --gs-font-size-base: 46px;
+    --gs-slide-padding: 112px;
+    --gs-font-weight-heading: 800;
+  }
+}

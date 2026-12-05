@@ -17,6 +17,7 @@ export {
   writeDeckFile,
   listTemplates,
   templatesDir,
+  SCHEMA_REF,
 } from './commands.js';
 export { dev } from './dev.js';
 export { discoverDecks, checkDeck, resolveDeckPath } from './project.js';
