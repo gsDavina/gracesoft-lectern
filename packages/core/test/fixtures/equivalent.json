@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "meta": { "title": "Equivalence", "author": "GraceSoft", "theme": "dark", "aspect": "16:9" },
+  "features": { "counter": { "format": "h.v/total" }, "progress": { "hideOnFirst": true } },
+  "slides": [
+    {
+      "id": "intro",
+      "title": "Hello **Lectern**",
+      "layout": "title",
+      "blocks": [
+        { "type": "heading", "level": 1, "text": "Hello **Lectern**" },
+        { "type": "text", "text": "A *developer-first* slide engine." }
+      ],
+      "notes": "Welcome everyone.\nKeep it short."
+    },
+    {
+      "title": "Lists and code",
+      "blocks": [
+        { "type": "heading", "level": 2, "text": "Lists and code" },
+        { "type": "list", "items": ["First item", "Second item with `code`"] },
+        { "type": "list", "ordered": true, "items": ["One", "Two"] },
+        { "type": "code", "lang": "ts", "code": "const separator = `\n---\n`;" }
+      ]
+    },
+    {
+      "title": "Quote and image",
+      "blocks": [
+        { "type": "heading", "text": "Quote and image" },
+        {
+          "type": "quote",
+          "text": "Simplicity is prerequisite for reliability.",
+          "cite": "Edsger W. Dijkstra"
+        },
+        {
+          "type": "image",
+          "src": "./assets/lectern.png",
+          "alt": "A lectern",
+          "caption": "The lectern"
+        }
+      ]
+    },
+    {
+      "transition": "zoom",
+      "duration": 90,
+      "blocks": [
+        { "type": "heading", "level": 3, "text": "Small heading" },
+        { "type": "text", "text": "Plain text with a [link](https://gracesoft.dev \"GraceSoft\")." }
+      ]
+    }
+  ]
+}

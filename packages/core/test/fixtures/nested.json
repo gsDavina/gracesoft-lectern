@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "meta": { "title": "Nested" },
+  "slides": [
+    {
+      "title": "One",
+      "blocks": [{ "type": "heading", "text": "One" }],
+      "children": [
+        { "title": "One A", "blocks": [{ "type": "text", "text": "1.1" }] },
+        { "title": "One B", "blocks": [{ "type": "text", "text": "1.2" }] }
+      ]
+    },
+    { "title": "Two", "blocks": [{ "type": "text", "text": "2" }] }
+  ]
+}

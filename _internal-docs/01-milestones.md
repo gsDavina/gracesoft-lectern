@@ -61,17 +61,17 @@
 
 **Goal:** Every deck, from either format, becomes one validated model.
 
-- [ ] Define schema v1 with Zod; export JSON Schema for editor autocomplete (`$schema`)
-- [ ] Top-level shape: `version`, `meta`, `features`, `slides[]`
-- [ ] `meta`: `title`, `author`, `theme` (style path), `aspect`, `lang`
-- [ ] Slides: `id?`, `title?`, `layout?`, `blocks[]`, `notes?`, `transition?`, `duration?`, `children[]` (max depth 2)
-- [ ] Block types v1: `heading`, `text`, `list`, `code`, `image`, `quote`, `columns`
-- [ ] Inline Markdown parser with raw HTML disabled
-- [ ] Markdown deck parser: YAML frontmatter → `meta`/`features`; `---` separates slides; `Note:` marker for speaker notes
-- [ ] Normalise both formats into the same internal model
-- [ ] Navigation order resolver (1 → 1.1 → 1.2 → 2) as a single shared utility
-- [ ] Human-friendly validation errors with slide paths (e.g. `slide 3.2: unknown block type "colums"`)
-- [ ] Style path rules: relative or same-origin only
+- [x] Define schema v1 with Zod; export JSON Schema for editor autocomplete (`$schema`)
+- [x] Top-level shape: `version`, `meta`, `features`, `slides[]`
+- [x] `meta`: `title`, `author`, `theme` (style path), `aspect`, `lang`
+- [x] Slides: `id?`, `title?`, `layout?`, `blocks[]`, `notes?`, `transition?`, `duration?`, `children[]` (max depth 2)
+- [x] Block types v1: `heading`, `text`, `list`, `code`, `image`, `quote`, `columns`
+- [x] Inline Markdown parser with raw HTML disabled
+- [x] Markdown deck parser: YAML frontmatter → `meta`/`features`; `---` separates slides; `Note:` marker for speaker notes
+- [x] Normalise both formats into the same internal model
+- [x] Navigation order resolver (1 → 1.1 → 1.2 → 2) as a single shared utility
+- [x] Human-friendly validation errors with slide paths (e.g. `slide 3.2: unknown block type "colums"`)
+- [x] Style path rules: relative or same-origin only
 
 **Exit criteria:** Fixture decks in both formats produce identical models; invalid decks fail with precise, located errors.
 

@@ -1,0 +1,1147 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`validation > exported JSON Schema matches the Zod schema (snapshot) 1`] = `
+{
+  "$id": "https://unpkg.com/@gracesoft/lectern/dist/schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "$schema": {
+      "type": "string",
+    },
+    "features": {
+      "properties": {
+        "counter": {
+          "anyOf": [
+            {
+              "type": "boolean",
+            },
+            {
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                },
+                "format": {
+                  "enum": [
+                    "h/total",
+                    "h.v",
+                    "h.v/total",
+                  ],
+                  "type": "string",
+                },
+              },
+              "type": "object",
+            },
+          ],
+        },
+        "print": {
+          "properties": {
+            "backgrounds": {
+              "type": "boolean",
+            },
+            "notes": {
+              "enum": [
+                "none",
+                "below",
+                "handout",
+              ],
+              "type": "string",
+            },
+            "pageNumbers": {
+              "type": "boolean",
+            },
+          },
+          "type": "object",
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "type": "boolean",
+            },
+            {
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                },
+                "hideOnFirst": {
+                  "type": "boolean",
+                },
+              },
+              "type": "object",
+            },
+          ],
+        },
+        "sectionLabel": {
+          "anyOf": [
+            {
+              "type": "boolean",
+            },
+            {
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                },
+              },
+              "type": "object",
+            },
+          ],
+        },
+        "timing": {
+          "anyOf": [
+            {
+              "type": "boolean",
+            },
+            {
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                },
+                "secondsPerSlide": {
+                  "maximum": 3600,
+                  "minimum": 0,
+                  "type": "number",
+                },
+                "wordsPerMinute": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 1000,
+                  "type": "number",
+                },
+              },
+              "type": "object",
+            },
+          ],
+        },
+        "verticalIndicator": {
+          "anyOf": [
+            {
+              "type": "boolean",
+            },
+            {
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                },
+              },
+              "type": "object",
+            },
+          ],
+        },
+      },
+      "type": "object",
+    },
+    "meta": {
+      "properties": {
+        "aspect": {
+          "enum": [
+            "16:9",
+            "4:3",
+            "16:10",
+            "1:1",
+          ],
+          "type": "string",
+        },
+        "author": {
+          "type": "string",
+        },
+        "lang": {
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+          "type": "string",
+        },
+        "theme": {
+          "type": "string",
+        },
+        "title": {
+          "type": "string",
+        },
+        "transition": {
+          "enum": [
+            "fade",
+            "slide",
+            "zoom",
+            "none",
+          ],
+          "type": "string",
+        },
+      },
+      "type": "object",
+    },
+    "slides": {
+      "items": {
+        "properties": {
+          "blocks": {
+            "items": {
+              "oneOf": [
+                {
+                  "properties": {
+                    "fragment": {
+                      "description": "Reveal this block as a step",
+                      "type": "boolean",
+                    },
+                    "id": {
+                      "pattern": "^[A-Za-z][\\w-]*$",
+                      "type": "string",
+                    },
+                    "level": {
+                      "maximum": 6,
+                      "minimum": 1,
+                      "type": "integer",
+                    },
+                    "text": {
+                      "description": "Inline Markdown (raw HTML is shown as text)",
+                      "type": "string",
+                    },
+                    "type": {
+                      "const": "heading",
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "type",
+                    "text",
+                  ],
+                  "type": "object",
+                },
+                {
+                  "properties": {
+                    "fragment": {
+                      "description": "Reveal this block as a step",
+                      "type": "boolean",
+                    },
+                    "id": {
+                      "pattern": "^[A-Za-z][\\w-]*$",
+                      "type": "string",
+                    },
+                    "text": {
+                      "description": "Inline Markdown (raw HTML is shown as text)",
+                      "type": "string",
+                    },
+                    "type": {
+                      "const": "text",
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "type",
+                    "text",
+                  ],
+                  "type": "object",
+                },
+                {
+                  "properties": {
+                    "fragment": {
+                      "description": "Reveal this block as a step",
+                      "type": "boolean",
+                    },
+                    "fragments": {
+                      "description": "Reveal each item as its own step",
+                      "type": "boolean",
+                    },
+                    "id": {
+                      "pattern": "^[A-Za-z][\\w-]*$",
+                      "type": "string",
+                    },
+                    "items": {
+                      "items": {
+                        "description": "Inline Markdown (raw HTML is shown as text)",
+                        "type": "string",
+                      },
+                      "minItems": 1,
+                      "type": "array",
+                    },
+                    "ordered": {
+                      "type": "boolean",
+                    },
+                    "type": {
+                      "const": "list",
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "type",
+                    "items",
+                  ],
+                  "type": "object",
+                },
+                {
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                    },
+                    "fragment": {
+                      "description": "Reveal this block as a step",
+                      "type": "boolean",
+                    },
+                    "id": {
+                      "pattern": "^[A-Za-z][\\w-]*$",
+                      "type": "string",
+                    },
+                    "lang": {
+                      "pattern": "^[\\w+#.-]+$",
+                      "type": "string",
+                    },
+                    "type": {
+                      "const": "code",
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "type",
+                    "code",
+                  ],
+                  "type": "object",
+                },
+                {
+                  "properties": {
+                    "alt": {
+                      "description": "Required alternative text; use "" for purely decorative images",
+                      "type": "string",
+                    },
+                    "caption": {
+                      "description": "Inline Markdown (raw HTML is shown as text)",
+                      "type": "string",
+                    },
+                    "fit": {
+                      "enum": [
+                        "contain",
+                        "cover",
+                      ],
+                      "type": "string",
+                    },
+                    "fragment": {
+                      "description": "Reveal this block as a step",
+                      "type": "boolean",
+                    },
+                    "id": {
+                      "pattern": "^[A-Za-z][\\w-]*$",
+                      "type": "string",
+                    },
+                    "src": {
+                      "minLength": 1,
+                      "type": "string",
+                    },
+                    "type": {
+                      "const": "image",
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "type",
+                    "src",
+                    "alt",
+                  ],
+                  "type": "object",
+                },
+                {
+                  "properties": {
+                    "cite": {
+                      "description": "Inline Markdown (raw HTML is shown as text)",
+                      "type": "string",
+                    },
+                    "fragment": {
+                      "description": "Reveal this block as a step",
+                      "type": "boolean",
+                    },
+                    "id": {
+                      "pattern": "^[A-Za-z][\\w-]*$",
+                      "type": "string",
+                    },
+                    "text": {
+                      "description": "Inline Markdown (raw HTML is shown as text)",
+                      "type": "string",
+                    },
+                    "type": {
+                      "const": "quote",
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "type",
+                    "text",
+                  ],
+                  "type": "object",
+                },
+                {
+                  "properties": {
+                    "columns": {
+                      "items": {
+                        "items": {
+                          "oneOf": [
+                            {
+                              "properties": {
+                                "fragment": {
+                                  "description": "Reveal this block as a step",
+                                  "type": "boolean",
+                                },
+                                "id": {
+                                  "pattern": "^[A-Za-z][\\w-]*$",
+                                  "type": "string",
+                                },
+                                "level": {
+                                  "maximum": 6,
+                                  "minimum": 1,
+                                  "type": "integer",
+                                },
+                                "text": {
+                                  "description": "Inline Markdown (raw HTML is shown as text)",
+                                  "type": "string",
+                                },
+                                "type": {
+                                  "const": "heading",
+                                  "type": "string",
+                                },
+                              },
+                              "required": [
+                                "type",
+                                "text",
+                              ],
+                              "type": "object",
+                            },
+                            {
+                              "properties": {
+                                "fragment": {
+                                  "description": "Reveal this block as a step",
+                                  "type": "boolean",
+                                },
+                                "id": {
+                                  "pattern": "^[A-Za-z][\\w-]*$",
+                                  "type": "string",
+                                },
+                                "text": {
+                                  "description": "Inline Markdown (raw HTML is shown as text)",
+                                  "type": "string",
+                                },
+                                "type": {
+                                  "const": "text",
+                                  "type": "string",
+                                },
+                              },
+                              "required": [
+                                "type",
+                                "text",
+                              ],
+                              "type": "object",
+                            },
+                            {
+                              "properties": {
+                                "fragment": {
+                                  "description": "Reveal this block as a step",
+                                  "type": "boolean",
+                                },
+                                "fragments": {
+                                  "description": "Reveal each item as its own step",
+                                  "type": "boolean",
+                                },
+                                "id": {
+                                  "pattern": "^[A-Za-z][\\w-]*$",
+                                  "type": "string",
+                                },
+                                "items": {
+                                  "items": {
+                                    "description": "Inline Markdown (raw HTML is shown as text)",
+                                    "type": "string",
+                                  },
+                                  "minItems": 1,
+                                  "type": "array",
+                                },
+                                "ordered": {
+                                  "type": "boolean",
+                                },
+                                "type": {
+                                  "const": "list",
+                                  "type": "string",
+                                },
+                              },
+                              "required": [
+                                "type",
+                                "items",
+                              ],
+                              "type": "object",
+                            },
+                            {
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                },
+                                "fragment": {
+                                  "description": "Reveal this block as a step",
+                                  "type": "boolean",
+                                },
+                                "id": {
+                                  "pattern": "^[A-Za-z][\\w-]*$",
+                                  "type": "string",
+                                },
+                                "lang": {
+                                  "pattern": "^[\\w+#.-]+$",
+                                  "type": "string",
+                                },
+                                "type": {
+                                  "const": "code",
+                                  "type": "string",
+                                },
+                              },
+                              "required": [
+                                "type",
+                                "code",
+                              ],
+                              "type": "object",
+                            },
+                            {
+                              "properties": {
+                                "alt": {
+                                  "description": "Required alternative text; use "" for purely decorative images",
+                                  "type": "string",
+                                },
+                                "caption": {
+                                  "description": "Inline Markdown (raw HTML is shown as text)",
+                                  "type": "string",
+                                },
+                                "fit": {
+                                  "enum": [
+                                    "contain",
+                                    "cover",
+                                  ],
+                                  "type": "string",
+                                },
+                                "fragment": {
+                                  "description": "Reveal this block as a step",
+                                  "type": "boolean",
+                                },
+                                "id": {
+                                  "pattern": "^[A-Za-z][\\w-]*$",
+                                  "type": "string",
+                                },
+                                "src": {
+                                  "minLength": 1,
+                                  "type": "string",
+                                },
+                                "type": {
+                                  "const": "image",
+                                  "type": "string",
+                                },
+                              },
+                              "required": [
+                                "type",
+                                "src",
+                                "alt",
+                              ],
+                              "type": "object",
+                            },
+                            {
+                              "properties": {
+                                "cite": {
+                                  "description": "Inline Markdown (raw HTML is shown as text)",
+                                  "type": "string",
+                                },
+                                "fragment": {
+                                  "description": "Reveal this block as a step",
+                                  "type": "boolean",
+                                },
+                                "id": {
+                                  "pattern": "^[A-Za-z][\\w-]*$",
+                                  "type": "string",
+                                },
+                                "text": {
+                                  "description": "Inline Markdown (raw HTML is shown as text)",
+                                  "type": "string",
+                                },
+                                "type": {
+                                  "const": "quote",
+                                  "type": "string",
+                                },
+                              },
+                              "required": [
+                                "type",
+                                "text",
+                              ],
+                              "type": "object",
+                            },
+                          ],
+                        },
+                        "type": "array",
+                      },
+                      "maxItems": 4,
+                      "minItems": 2,
+                      "type": "array",
+                    },
+                    "fragment": {
+                      "description": "Reveal this block as a step",
+                      "type": "boolean",
+                    },
+                    "id": {
+                      "pattern": "^[A-Za-z][\\w-]*$",
+                      "type": "string",
+                    },
+                    "type": {
+                      "const": "columns",
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "type",
+                    "columns",
+                  ],
+                  "type": "object",
+                },
+              ],
+            },
+            "type": "array",
+          },
+          "children": {
+            "items": {
+              "properties": {
+                "blocks": {
+                  "items": {
+                    "oneOf": [
+                      {
+                        "properties": {
+                          "fragment": {
+                            "description": "Reveal this block as a step",
+                            "type": "boolean",
+                          },
+                          "id": {
+                            "pattern": "^[A-Za-z][\\w-]*$",
+                            "type": "string",
+                          },
+                          "level": {
+                            "maximum": 6,
+                            "minimum": 1,
+                            "type": "integer",
+                          },
+                          "text": {
+                            "description": "Inline Markdown (raw HTML is shown as text)",
+                            "type": "string",
+                          },
+                          "type": {
+                            "const": "heading",
+                            "type": "string",
+                          },
+                        },
+                        "required": [
+                          "type",
+                          "text",
+                        ],
+                        "type": "object",
+                      },
+                      {
+                        "properties": {
+                          "fragment": {
+                            "description": "Reveal this block as a step",
+                            "type": "boolean",
+                          },
+                          "id": {
+                            "pattern": "^[A-Za-z][\\w-]*$",
+                            "type": "string",
+                          },
+                          "text": {
+                            "description": "Inline Markdown (raw HTML is shown as text)",
+                            "type": "string",
+                          },
+                          "type": {
+                            "const": "text",
+                            "type": "string",
+                          },
+                        },
+                        "required": [
+                          "type",
+                          "text",
+                        ],
+                        "type": "object",
+                      },
+                      {
+                        "properties": {
+                          "fragment": {
+                            "description": "Reveal this block as a step",
+                            "type": "boolean",
+                          },
+                          "fragments": {
+                            "description": "Reveal each item as its own step",
+                            "type": "boolean",
+                          },
+                          "id": {
+                            "pattern": "^[A-Za-z][\\w-]*$",
+                            "type": "string",
+                          },
+                          "items": {
+                            "items": {
+                              "description": "Inline Markdown (raw HTML is shown as text)",
+                              "type": "string",
+                            },
+                            "minItems": 1,
+                            "type": "array",
+                          },
+                          "ordered": {
+                            "type": "boolean",
+                          },
+                          "type": {
+                            "const": "list",
+                            "type": "string",
+                          },
+                        },
+                        "required": [
+                          "type",
+                          "items",
+                        ],
+                        "type": "object",
+                      },
+                      {
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                          },
+                          "fragment": {
+                            "description": "Reveal this block as a step",
+                            "type": "boolean",
+                          },
+                          "id": {
+                            "pattern": "^[A-Za-z][\\w-]*$",
+                            "type": "string",
+                          },
+                          "lang": {
+                            "pattern": "^[\\w+#.-]+$",
+                            "type": "string",
+                          },
+                          "type": {
+                            "const": "code",
+                            "type": "string",
+                          },
+                        },
+                        "required": [
+                          "type",
+                          "code",
+                        ],
+                        "type": "object",
+                      },
+                      {
+                        "properties": {
+                          "alt": {
+                            "description": "Required alternative text; use "" for purely decorative images",
+                            "type": "string",
+                          },
+                          "caption": {
+                            "description": "Inline Markdown (raw HTML is shown as text)",
+                            "type": "string",
+                          },
+                          "fit": {
+                            "enum": [
+                              "contain",
+                              "cover",
+                            ],
+                            "type": "string",
+                          },
+                          "fragment": {
+                            "description": "Reveal this block as a step",
+                            "type": "boolean",
+                          },
+                          "id": {
+                            "pattern": "^[A-Za-z][\\w-]*$",
+                            "type": "string",
+                          },
+                          "src": {
+                            "minLength": 1,
+                            "type": "string",
+                          },
+                          "type": {
+                            "const": "image",
+                            "type": "string",
+                          },
+                        },
+                        "required": [
+                          "type",
+                          "src",
+                          "alt",
+                        ],
+                        "type": "object",
+                      },
+                      {
+                        "properties": {
+                          "cite": {
+                            "description": "Inline Markdown (raw HTML is shown as text)",
+                            "type": "string",
+                          },
+                          "fragment": {
+                            "description": "Reveal this block as a step",
+                            "type": "boolean",
+                          },
+                          "id": {
+                            "pattern": "^[A-Za-z][\\w-]*$",
+                            "type": "string",
+                          },
+                          "text": {
+                            "description": "Inline Markdown (raw HTML is shown as text)",
+                            "type": "string",
+                          },
+                          "type": {
+                            "const": "quote",
+                            "type": "string",
+                          },
+                        },
+                        "required": [
+                          "type",
+                          "text",
+                        ],
+                        "type": "object",
+                      },
+                      {
+                        "properties": {
+                          "columns": {
+                            "items": {
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "properties": {
+                                      "fragment": {
+                                        "description": "Reveal this block as a step",
+                                        "type": "boolean",
+                                      },
+                                      "id": {
+                                        "pattern": "^[A-Za-z][\\w-]*$",
+                                        "type": "string",
+                                      },
+                                      "level": {
+                                        "maximum": 6,
+                                        "minimum": 1,
+                                        "type": "integer",
+                                      },
+                                      "text": {
+                                        "description": "Inline Markdown (raw HTML is shown as text)",
+                                        "type": "string",
+                                      },
+                                      "type": {
+                                        "const": "heading",
+                                        "type": "string",
+                                      },
+                                    },
+                                    "required": [
+                                      "type",
+                                      "text",
+                                    ],
+                                    "type": "object",
+                                  },
+                                  {
+                                    "properties": {
+                                      "fragment": {
+                                        "description": "Reveal this block as a step",
+                                        "type": "boolean",
+                                      },
+                                      "id": {
+                                        "pattern": "^[A-Za-z][\\w-]*$",
+                                        "type": "string",
+                                      },
+                                      "text": {
+                                        "description": "Inline Markdown (raw HTML is shown as text)",
+                                        "type": "string",
+                                      },
+                                      "type": {
+                                        "const": "text",
+                                        "type": "string",
+                                      },
+                                    },
+                                    "required": [
+                                      "type",
+                                      "text",
+                                    ],
+                                    "type": "object",
+                                  },
+                                  {
+                                    "properties": {
+                                      "fragment": {
+                                        "description": "Reveal this block as a step",
+                                        "type": "boolean",
+                                      },
+                                      "fragments": {
+                                        "description": "Reveal each item as its own step",
+                                        "type": "boolean",
+                                      },
+                                      "id": {
+                                        "pattern": "^[A-Za-z][\\w-]*$",
+                                        "type": "string",
+                                      },
+                                      "items": {
+                                        "items": {
+                                          "description": "Inline Markdown (raw HTML is shown as text)",
+                                          "type": "string",
+                                        },
+                                        "minItems": 1,
+                                        "type": "array",
+                                      },
+                                      "ordered": {
+                                        "type": "boolean",
+                                      },
+                                      "type": {
+                                        "const": "list",
+                                        "type": "string",
+                                      },
+                                    },
+                                    "required": [
+                                      "type",
+                                      "items",
+                                    ],
+                                    "type": "object",
+                                  },
+                                  {
+                                    "properties": {
+                                      "code": {
+                                        "type": "string",
+                                      },
+                                      "fragment": {
+                                        "description": "Reveal this block as a step",
+                                        "type": "boolean",
+                                      },
+                                      "id": {
+                                        "pattern": "^[A-Za-z][\\w-]*$",
+                                        "type": "string",
+                                      },
+                                      "lang": {
+                                        "pattern": "^[\\w+#.-]+$",
+                                        "type": "string",
+                                      },
+                                      "type": {
+                                        "const": "code",
+                                        "type": "string",
+                                      },
+                                    },
+                                    "required": [
+                                      "type",
+                                      "code",
+                                    ],
+                                    "type": "object",
+                                  },
+                                  {
+                                    "properties": {
+                                      "alt": {
+                                        "description": "Required alternative text; use "" for purely decorative images",
+                                        "type": "string",
+                                      },
+                                      "caption": {
+                                        "description": "Inline Markdown (raw HTML is shown as text)",
+                                        "type": "string",
+                                      },
+                                      "fit": {
+                                        "enum": [
+                                          "contain",
+                                          "cover",
+                                        ],
+                                        "type": "string",
+                                      },
+                                      "fragment": {
+                                        "description": "Reveal this block as a step",
+                                        "type": "boolean",
+                                      },
+                                      "id": {
+                                        "pattern": "^[A-Za-z][\\w-]*$",
+                                        "type": "string",
+                                      },
+                                      "src": {
+                                        "minLength": 1,
+                                        "type": "string",
+                                      },
+                                      "type": {
+                                        "const": "image",
+                                        "type": "string",
+                                      },
+                                    },
+                                    "required": [
+                                      "type",
+                                      "src",
+                                      "alt",
+                                    ],
+                                    "type": "object",
+                                  },
+                                  {
+                                    "properties": {
+                                      "cite": {
+                                        "description": "Inline Markdown (raw HTML is shown as text)",
+                                        "type": "string",
+                                      },
+                                      "fragment": {
+                                        "description": "Reveal this block as a step",
+                                        "type": "boolean",
+                                      },
+                                      "id": {
+                                        "pattern": "^[A-Za-z][\\w-]*$",
+                                        "type": "string",
+                                      },
+                                      "text": {
+                                        "description": "Inline Markdown (raw HTML is shown as text)",
+                                        "type": "string",
+                                      },
+                                      "type": {
+                                        "const": "quote",
+                                        "type": "string",
+                                      },
+                                    },
+                                    "required": [
+                                      "type",
+                                      "text",
+                                    ],
+                                    "type": "object",
+                                  },
+                                ],
+                              },
+                              "type": "array",
+                            },
+                            "maxItems": 4,
+                            "minItems": 2,
+                            "type": "array",
+                          },
+                          "fragment": {
+                            "description": "Reveal this block as a step",
+                            "type": "boolean",
+                          },
+                          "id": {
+                            "pattern": "^[A-Za-z][\\w-]*$",
+                            "type": "string",
+                          },
+                          "type": {
+                            "const": "columns",
+                            "type": "string",
+                          },
+                        },
+                        "required": [
+                          "type",
+                          "columns",
+                        ],
+                        "type": "object",
+                      },
+                    ],
+                  },
+                  "type": "array",
+                },
+                "children": {
+                  "items": {},
+                  "maxItems": 0,
+                  "type": "array",
+                },
+                "duration": {
+                  "description": "Presenting time for this slide in seconds",
+                  "exclusiveMinimum": 0,
+                  "type": "number",
+                },
+                "features": {
+                  "properties": {
+                    "counter": {
+                      "type": "boolean",
+                    },
+                    "progress": {
+                      "type": "boolean",
+                    },
+                    "sectionLabel": {
+                      "type": "boolean",
+                    },
+                    "timing": {
+                      "type": "boolean",
+                    },
+                    "verticalIndicator": {
+                      "type": "boolean",
+                    },
+                  },
+                  "type": "object",
+                },
+                "id": {
+                  "pattern": "^[A-Za-z][\\w-]*$",
+                  "type": "string",
+                },
+                "layout": {
+                  "enum": [
+                    "default",
+                    "title",
+                    "section",
+                    "center",
+                    "split",
+                  ],
+                  "type": "string",
+                },
+                "notes": {
+                  "description": "Speaker notes (inline Markdown)",
+                  "type": "string",
+                },
+                "title": {
+                  "type": "string",
+                },
+                "transition": {
+                  "enum": [
+                    "fade",
+                    "slide",
+                    "zoom",
+                    "none",
+                  ],
+                  "type": "string",
+                },
+              },
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "duration": {
+            "description": "Presenting time for this slide in seconds",
+            "exclusiveMinimum": 0,
+            "type": "number",
+          },
+          "features": {
+            "properties": {
+              "counter": {
+                "type": "boolean",
+              },
+              "progress": {
+                "type": "boolean",
+              },
+              "sectionLabel": {
+                "type": "boolean",
+              },
+              "timing": {
+                "type": "boolean",
+              },
+              "verticalIndicator": {
+                "type": "boolean",
+              },
+            },
+            "type": "object",
+          },
+          "id": {
+            "pattern": "^[A-Za-z][\\w-]*$",
+            "type": "string",
+          },
+          "layout": {
+            "enum": [
+              "default",
+              "title",
+              "section",
+              "center",
+              "split",
+            ],
+            "type": "string",
+          },
+          "notes": {
+            "description": "Speaker notes (inline Markdown)",
+            "type": "string",
+          },
+          "title": {
+            "type": "string",
+          },
+          "transition": {
+            "enum": [
+              "fade",
+              "slide",
+              "zoom",
+              "none",
+            ],
+            "type": "string",
+          },
+        },
+        "type": "object",
+      },
+      "minItems": 1,
+      "type": "array",
+    },
+    "version": {
+      "const": 1,
+      "type": "number",
+    },
+  },
+  "required": [
+    "version",
+    "slides",
+  ],
+  "title": "GraceSoft Lectern deck",
+  "type": "object",
+}
+`;

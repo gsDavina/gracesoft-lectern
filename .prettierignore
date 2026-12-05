@@ -7,3 +7,7 @@ test-results
 playwright-report
 .changeset/*.md
 _internal-docs
+packages/*/test/fixtures
+templates/**/*.md
+examples/**/*.md
+**/__snapshots__

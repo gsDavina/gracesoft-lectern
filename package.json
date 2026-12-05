@@ -18,10 +18,11 @@
     "pack:dry": "pnpm -r --filter ./packages/** exec npm pack --dry-run"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
     "@changesets/cli": "^2.29.0",
     "@eslint/js": "^9.0.0",
     "@playwright/test": "1.65.2",
-    "@axe-core/playwright": "^4.10.0",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^24.0.0",
     "eslint": "^9.0.0",
     "jsdom": "^26.0.0",

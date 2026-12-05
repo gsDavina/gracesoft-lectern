@@ -12,46 +12,46 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ### Parsing
 
-- [ ] A valid JSON deck parses into the internal model
-- [ ] A valid Markdown deck parses into the internal model
-- [ ] Equivalent JSON and Markdown fixtures produce identical models
-- [ ] YAML frontmatter maps to `meta` and `features`
-- [ ] `---` separators create slides; a separator inside a code block does not
-- [ ] `Note:` lines become `notes` and are removed from slide content
-- [ ] Empty deck produces a clear error
-- [ ] UTF-8 content renders correctly (CJK, emoji, right-to-left text)
+- [x] A valid JSON deck parses into the internal model
+- [x] A valid Markdown deck parses into the internal model
+- [x] Equivalent JSON and Markdown fixtures produce identical models
+- [x] YAML frontmatter maps to `meta` and `features`
+- [x] `---` separators create slides; a separator inside a code block does not
+- [x] `Note:` lines become `notes` and are removed from slide content
+- [x] Empty deck produces a clear error
+- [x] UTF-8 content renders correctly (CJK, emoji, right-to-left text)
 
 ### Validation
 
-- [ ] Missing `version` is rejected
-- [ ] Unsupported `version` is rejected with an upgrade hint
-- [ ] Nesting deeper than 2 levels is rejected, with the slide path
-- [ ] Unknown block type is rejected, with the slide path and a "did you mean" suggestion
-- [ ] Unknown top-level keys warn rather than fail
-- [ ] Invalid `features` values (e.g. unknown counter format) are rejected
-- [ ] Exported JSON Schema matches the Zod schema (snapshot)
+- [x] Missing `version` is rejected
+- [x] Unsupported `version` is rejected with an upgrade hint
+- [x] Nesting deeper than 2 levels is rejected, with the slide path
+- [x] Unknown block type is rejected, with the slide path and a "did you mean" suggestion
+- [x] Unknown top-level keys warn rather than fail
+- [x] Invalid `features` values (e.g. unknown counter format) are rejected
+- [x] Exported JSON Schema matches the Zod schema (snapshot)
 
 ### Content safety
 
-- [ ] Raw HTML in inline Markdown is escaped, not rendered (`<b>`, `<div>`)
-- [ ] `<script>` tags render as text
-- [ ] Event-handler payloads (`<img src=x onerror=...>`) render as text
-- [ ] `javascript:` and `data:` link URLs are stripped or neutralised
-- [ ] Image `src` with `javascript:` is rejected
-- [ ] Markdown link titles and alt text are escaped
+- [x] Raw HTML in inline Markdown is escaped, not rendered (`<b>`, `<div>`)
+- [x] `<script>` tags render as text
+- [x] Event-handler payloads (`<img src=x onerror=...>`) render as text
+- [x] `javascript:` and `data:` link URLs are stripped or neutralised
+- [x] Image `src` with `javascript:` is rejected
+- [x] Markdown link titles and alt text are escaped
 
 ### Style path
 
-- [ ] Relative theme path is accepted
-- [ ] Same-origin absolute path is accepted
-- [ ] Cross-origin URL is rejected
-- [ ] Protocol-relative URL (`//evil.example`) is rejected
+- [x] Relative theme path is accepted
+- [x] Same-origin absolute path is accepted
+- [x] Cross-origin URL is rejected
+- [x] Protocol-relative URL (`//evil.example`) is rejected
 - [ ] Path traversal outside the project (`../../`) is rejected at build time
 
 ### Navigation order
 
-- [ ] Resolver returns 1 → 1.1 → 1.2 → 2 for nested decks
-- [ ] Decks with no children resolve linearly
+- [x] Resolver returns 1 → 1.1 → 1.2 → 2 for nested decks
+- [x] Decks with no children resolve linearly
 - [ ] The same resolver output is used by presenter preview, print order and counter (shared-utility test)
 
 ---
