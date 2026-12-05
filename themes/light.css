@@ -1,0 +1,19 @@
+/* Lectern built-in theme: light. Tokens only (plus slot-hook styling). */
+@layer gs-engine, gs-theme, gs-print, gs-print-user, gs-user;
+
+@layer gs-theme {
+  .gs-deck[data-gs-theme='light'] {
+    --gs-color-bg: #ffffff;
+    --gs-color-fg: #1b1b1f;
+    --gs-color-muted: #5b5b66;
+    --gs-color-accent: #372aac;
+    --gs-color-accent-fg: #ffffff;
+    --gs-color-surface: #f3f3f7;
+    --gs-color-border: #d9d9e3;
+    --gs-color-link: #372aac;
+    --gs-color-code-bg: #f3f3f7;
+    --gs-color-code-fg: #1b1b1f;
+    --gs-color-letterbox: #0b0b0e;
+    --gs-color-chrome: #a3a3b2;
+  }
+}

@@ -81,15 +81,15 @@
 
 **Goal:** A deck displays and navigates correctly in the browser.
 
-- [ ] Fixed logical canvas (e.g. 1920×1080 for 16:9) scaled to the viewport
-- [ ] Block renderers emitting stable slot hooks (`data-gs-block`, `data-gs-slide-layout`)
-- [ ] Keyboard navigation (arrows, space, Page Up/Down, Home/End)
-- [ ] Touch/swipe navigation
-- [ ] URL hash sync and deep links (`#/3/2`)
-- [ ] Fragments (step-by-step reveals within a slide)
-- [ ] Overview grid (Esc)
-- [ ] Public runtime API: `new Deck(el, model)`, `next()`, `prev()`, `goTo(h, v)`, events
-- [ ] Plugin hook interface (internal first; public later)
+- [x] Fixed logical canvas (e.g. 1920×1080 for 16:9) scaled to the viewport
+- [x] Block renderers emitting stable slot hooks (`data-gs-block`, `data-gs-slide-layout`)
+- [x] Keyboard navigation (arrows, space, Page Up/Down, Home/End)
+- [x] Touch/swipe navigation
+- [x] URL hash sync and deep links (`#/3/2`)
+- [x] Fragments (step-by-step reveals within a slide)
+- [x] Overview grid (Esc)
+- [x] Public runtime API: `new Deck(el, model)`, `next()`, `prev()`, `goTo(h, v)`, events
+- [x] Plugin hook interface (internal first; public later)
 
 **Exit criteria:** Example decks navigate fully by keyboard, touch and URL; overview mode works.
 
@@ -114,11 +114,11 @@
 
 **Goal:** Polished, accessible movement with zero config.
 
-- [ ] Slide transitions via the View Transitions API
-- [ ] Fragment animations via Motion (motion.dev)
-- [ ] Preset enum: `fade`, `slide`, `zoom`, `none` (deck-level default, per-slide override)
-- [ ] Respect `prefers-reduced-motion` (fall back to `none` or a short fade)
-- [ ] Graceful fallback where View Transitions are unsupported
+- [x] Slide transitions via the View Transitions API
+- [x] Fragment animations via Motion (motion.dev)
+- [x] Preset enum: `fade`, `slide`, `zoom`, `none` (deck-level default, per-slide override)
+- [x] Respect `prefers-reduced-motion` (fall back to `none` or a short fade)
+- [x] Graceful fallback where View Transitions are unsupported
 
 **Exit criteria:** All presets work forwards and backwards across both depths; reduced motion is honoured.
 

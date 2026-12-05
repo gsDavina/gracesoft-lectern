@@ -1,0 +1,40 @@
+/* Lectern built-in theme: GraceSoft. Brand tokens plus slot-hook styling for title/section slides. */
+@layer gs-engine, gs-theme, gs-print, gs-print-user, gs-user;
+
+@layer gs-theme {
+  .gs-deck[data-gs-theme='gracesoft'] {
+    --gs-color-bg: #f7f6ff;
+    --gs-color-fg: #19133f;
+    --gs-color-muted: #4a4470;
+    --gs-color-accent: #372aac;
+    --gs-color-accent-fg: #ffffff;
+    --gs-color-surface: #ebe8ff;
+    --gs-color-border: #cfc9f5;
+    --gs-color-link: #372aac;
+    --gs-color-code-bg: #19133f;
+    --gs-color-code-fg: #f7f6ff;
+    --gs-color-letterbox: #0d0a24;
+    --gs-color-chrome: #9d97c9;
+    --gs-radius-md: 16px;
+    --gs-font-weight-heading: 800;
+  }
+  .gs-deck[data-gs-theme='gracesoft'] [data-gs-block='heading'] {
+    color: var(--gs-color-accent);
+    letter-spacing: -0.01em;
+  }
+  .gs-deck[data-gs-theme='gracesoft'] .gs-slide[data-gs-slide-layout='title'],
+  .gs-deck[data-gs-theme='gracesoft'] .gs-slide[data-gs-slide-layout='section'] {
+    background: var(--gs-color-accent);
+    color: var(--gs-color-accent-fg);
+    --gs-color-link: #ffffff;
+    --gs-color-muted: #dcd8ff;
+  }
+  .gs-deck[data-gs-theme='gracesoft']
+    .gs-slide[data-gs-slide-layout='title']
+    [data-gs-block='heading'],
+  .gs-deck[data-gs-theme='gracesoft']
+    .gs-slide[data-gs-slide-layout='section']
+    [data-gs-block='heading'] {
+    color: var(--gs-color-accent-fg);
+  }
+}

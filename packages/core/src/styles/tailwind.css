@@ -1,0 +1,34 @@
+/*
+ * Lectern token contract for Tailwind CSS v4.
+ *
+ *   @import "tailwindcss";
+ *   @import "@gracesoft/lectern/tailwind.css";
+ *
+ * Exposes every --gs-* token to Tailwind utilities (bg-gs-bg, text-gs-accent, font-gs-heading,
+ * rounded-gs-md, …) so theme authors and host pages share one vocabulary. Theme files set the
+ * --gs-* values inside @layer gs-theme; the engine never reads Tailwind's own variables.
+ */
+@theme inline {
+  --color-gs-bg: var(--gs-color-bg);
+  --color-gs-fg: var(--gs-color-fg);
+  --color-gs-muted: var(--gs-color-muted);
+  --color-gs-accent: var(--gs-color-accent);
+  --color-gs-accent-fg: var(--gs-color-accent-fg);
+  --color-gs-surface: var(--gs-color-surface);
+  --color-gs-border: var(--gs-color-border);
+  --color-gs-link: var(--gs-color-link);
+  --color-gs-code-bg: var(--gs-color-code-bg);
+  --color-gs-code-fg: var(--gs-color-code-fg);
+  --color-gs-progress: var(--gs-color-progress);
+  --color-gs-letterbox: var(--gs-color-letterbox);
+  --color-gs-chrome: var(--gs-color-chrome);
+  --font-gs-heading: var(--gs-font-heading);
+  --font-gs-body: var(--gs-font-body);
+  --font-gs-mono: var(--gs-font-mono);
+  --radius-gs-sm: var(--gs-radius-sm);
+  --radius-gs-md: var(--gs-radius-md);
+  --radius-gs-lg: var(--gs-radius-lg);
+  --spacing-gs-slide: var(--gs-slide-padding);
+  --spacing-gs-gap: var(--gs-block-gap);
+  --spacing-gs-progress: var(--gs-progress-height);
+}

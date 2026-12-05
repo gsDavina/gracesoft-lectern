@@ -11,3 +11,4 @@ packages/*/test/fixtures
 templates/**/*.md
 examples/**/*.md
 **/__snapshots__
+e2e/.pages

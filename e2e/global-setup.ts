@@ -1,1 +1,28 @@
-export default async function globalSetup(): Promise<void> {}
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+/** Builds e2e/.pages/<deck>.html from e2e/decks/*.json using the built core package. */
+export default async function globalSetup(): Promise<void> {
+  const here = resolve(fileURLToPath(new URL('.', import.meta.url)));
+  const out = resolve(here, '.pages');
+  const core = resolve(here, '../packages/core/dist');
+  const model = await import(pathToFileURL(resolve(core, 'model.js')).href);
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  cpSync(resolve(core, 'lectern.iife.js'), resolve(out, 'lectern.js'));
+  cpSync(resolve(core, 'lectern.css'), resolve(out, 'lectern.css'));
+  cpSync(resolve(here, 'decks/assets'), resolve(out, 'assets'), { recursive: true });
+  for (const f of readdirSync(resolve(here, 'decks'))) {
+    if (!/\.(json|md)$/.test(f)) continue;
+    const res = model.parseDeck(readFileSync(resolve(here, 'decks', f), 'utf8'), { filename: f });
+    if (!res.ok) throw new Error(`${f}: ${JSON.stringify(res.errors)}`);
+    const json = JSON.stringify(res.deck).replace(/</g, '\\u003c');
+    const name = f.replace(/\.(json|md)$/, '');
+    writeFileSync(
+      resolve(out, `${name}.html`),
+      `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>deck</title><link rel="stylesheet" href="lectern.css"><link rel="stylesheet" href="page.css"></head><body><main id="gs-root"></main><script type="application/json" id="gs-deck">${json}</script><script src="lectern.js"></script></body></html>`,
+    );
+  }
+  writeFileSync(resolve(out, 'page.css'), 'html,body{margin:0;height:100%;background:#000}\n');
+}

@@ -1,0 +1,206 @@
+/*
+ * Print / PDF output. One slide per page, sized to the deck aspect ratio via named pages,
+ * all fragments visible, no transitions, slides in navigation order (1 → 1.1 → 2).
+ * Options (from deck features.print): backgrounds, page numbers, notes none|below|handout.
+ * Only --gs-print-margin is exposed as a token; anything else belongs in @layer gs-print-user.
+ */
+@layer gs-engine, gs-theme, gs-print, gs-print-user, gs-user;
+
+@page gs-16x9 {
+  size: 1920px 1080px;
+  margin: 0;
+}
+@page gs-4x3 {
+  size: 1440px 1080px;
+  margin: 0;
+}
+@page gs-16x10 {
+  size: 1728px 1080px;
+  margin: 0;
+}
+@page gs-1x1 {
+  size: 1080px 1080px;
+  margin: 0;
+}
+/* Notes below the slide: page is taller than the slide. */
+@page gs-16x9-notes {
+  size: 1920px 1620px;
+  margin: 0;
+}
+@page gs-4x3-notes {
+  size: 1440px 1620px;
+  margin: 0;
+}
+@page gs-16x10-notes {
+  size: 1728px 1620px;
+  margin: 0;
+}
+@page gs-1x1-notes {
+  size: 1080px 1620px;
+  margin: 0;
+}
+@page gs-handout {
+  size: A4 portrait;
+  margin: 15mm;
+}
+
+@layer gs-print {
+  @media print {
+    html,
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: none !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    .gs-deck {
+      position: static !important;
+      overflow: visible !important;
+      height: auto !important;
+      min-height: 0 !important;
+      background: none !important;
+    }
+    .gs-viewport {
+      position: static !important;
+      overflow: visible !important;
+    }
+    .gs-canvas {
+      position: static !important;
+      transform: none !important;
+      width: auto !important;
+      height: auto !important;
+      overflow: visible !important;
+      background: none !important;
+      view-transition-name: none !important;
+    }
+    .gs-chrome,
+    .gs-overview,
+    .gs-error,
+    .gs-unlock,
+    .gs-presenter-hint {
+      display: none !important;
+    }
+
+    .gs-page {
+      position: relative !important;
+      inset: auto !important;
+      display: block !important;
+      width: var(--gs-canvas-width) !important;
+      height: var(--gs-canvas-height) !important;
+      overflow: hidden !important;
+      break-after: page;
+      break-inside: avoid;
+    }
+    .gs-page:last-child {
+      break-after: auto;
+    }
+    .gs-deck[data-gs-aspect='16:9'] .gs-page {
+      page: gs-16x9;
+    }
+    .gs-deck[data-gs-aspect='4:3'] .gs-page {
+      page: gs-4x3;
+    }
+    .gs-deck[data-gs-aspect='16:10'] .gs-page {
+      page: gs-16x10;
+    }
+    .gs-deck[data-gs-aspect='1:1'] .gs-page {
+      page: gs-1x1;
+    }
+
+    .gs-slide {
+      position: absolute !important;
+      inset: var(--gs-print-margin) !important;
+      background: var(--gs-color-bg);
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .gs-deck[data-gs-print-backgrounds='false'] .gs-slide {
+      background: none !important;
+      print-color-adjust: economy;
+      -webkit-print-color-adjust: economy;
+    }
+
+    /* Everything visible, nothing moving. */
+    .gs-slide [data-gs-fragment] {
+      visibility: visible !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    img {
+      break-inside: avoid;
+    }
+
+    .gs-deck[data-gs-print-page-numbers='true'] .gs-page-number {
+      display: block !important;
+      position: absolute;
+      right: 24px;
+      bottom: 16px;
+      font: 20px/1 var(--gs-font-body);
+      color: var(--gs-color-muted);
+    }
+
+    /* Notes below the slide */
+    .gs-deck[data-gs-print-notes='below'] .gs-page {
+      height: calc(var(--gs-canvas-height) * 1.5) !important;
+    }
+    .gs-deck[data-gs-print-notes='below'][data-gs-aspect='16:9'] .gs-page {
+      page: gs-16x9-notes;
+    }
+    .gs-deck[data-gs-print-notes='below'][data-gs-aspect='4:3'] .gs-page {
+      page: gs-4x3-notes;
+    }
+    .gs-deck[data-gs-print-notes='below'][data-gs-aspect='16:10'] .gs-page {
+      page: gs-16x10-notes;
+    }
+    .gs-deck[data-gs-print-notes='below'][data-gs-aspect='1:1'] .gs-page {
+      page: gs-1x1-notes;
+    }
+    .gs-deck[data-gs-print-notes='below'] .gs-slide {
+      bottom: auto !important;
+      height: var(--gs-canvas-height) !important;
+    }
+    .gs-deck[data-gs-print-notes='below'] .gs-notes,
+    .gs-deck[data-gs-print-notes='handout'] .gs-notes {
+      display: block !important;
+      font: 28px/1.45 var(--gs-font-body);
+      color: #111;
+    }
+    .gs-deck[data-gs-print-notes='below'] .gs-notes {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: calc(var(--gs-canvas-height) + 32px);
+    }
+
+    /* Handout: portrait pages, slide scaled down with notes beneath. */
+    .gs-deck[data-gs-print-notes='handout'] .gs-page {
+      page: gs-handout !important;
+      width: auto !important;
+      height: auto !important;
+    }
+    .gs-deck[data-gs-print-notes='handout'] .gs-slide {
+      position: relative !important;
+      inset: auto !important;
+      width: var(--gs-canvas-width) !important;
+      height: var(--gs-canvas-height) !important;
+      zoom: 0.36;
+      border: 3px solid #ccc;
+    }
+    .gs-deck[data-gs-print-notes='handout'] .gs-notes {
+      margin-top: 8mm;
+      font-size: 12pt;
+    }
+    .gs-deck[data-gs-print-notes='handout'] .gs-page-number {
+      position: static !important;
+      margin-top: 4mm;
+      font-size: 10pt !important;
+    }
+  }
+}

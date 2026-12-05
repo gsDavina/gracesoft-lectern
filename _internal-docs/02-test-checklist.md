@@ -58,22 +58,22 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ## M2 — Renderer and navigation
 
-- [ ] Canvas scales to fit at common viewports (1366×768, 1920×1080, 2560×1440, 390×844)
-- [ ] Aspect ratio is preserved with letterboxing; no content clipping
-- [ ] Every block type renders with its `data-gs-block` hook
-- [ ] Right/Left arrows move between top-level slides
-- [ ] Down/Up arrows move between child slides
-- [ ] Space and Page Down advance in navigation order
-- [ ] Home/End jump to first/last slide
-- [ ] Swipe gestures navigate on touch devices
-- [ ] URL hash updates on navigation
-- [ ] Loading `#/3/2` opens that slide directly
-- [ ] Invalid hash (`#/99/9`) falls back to the first slide without errors
-- [ ] Browser back/forward follows slide history
-- [ ] Fragments reveal one at a time, and reverse correctly
-- [ ] Esc opens the overview grid; selecting a slide navigates to it
-- [ ] Runtime API: `next()`, `prev()`, `goTo()` and emitted events behave as documented
-- [ ] No console errors across a full run-through of every example deck
+- [x] Canvas scales to fit at common viewports (1366×768, 1920×1080, 2560×1440, 390×844)
+- [x] Aspect ratio is preserved with letterboxing; no content clipping
+- [x] Every block type renders with its `data-gs-block` hook
+- [x] Right/Left arrows move between top-level slides
+- [x] Down/Up arrows move between child slides
+- [x] Space and Page Down advance in navigation order
+- [x] Home/End jump to first/last slide
+- [x] Swipe gestures navigate on touch devices
+- [x] URL hash updates on navigation
+- [x] Loading `#/3/2` opens that slide directly
+- [x] Invalid hash (`#/99/9`) falls back to the first slide without errors
+- [x] Browser back/forward follows slide history
+- [x] Fragments reveal one at a time, and reverse correctly
+- [x] Esc opens the overview grid; selecting a slide navigates to it
+- [x] Runtime API: `next()`, `prev()`, `goTo()` and emitted events behave as documented
+- [x] No console errors across a full run-through of every example deck
 
 ---
 
@@ -92,13 +92,13 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ## M4 — Transitions and motion
 
-- [ ] Each preset (`fade`, `slide`, `zoom`, `none`) animates forwards and backwards
-- [ ] Transitions work across both depths (horizontal and vertical)
-- [ ] Per-slide transition overrides the deck default
-- [ ] `prefers-reduced-motion: reduce` disables or shortens motion
-- [ ] Browsers without View Transitions fall back cleanly
-- [ ] Rapid key presses during a transition don't skip slides or desync state
-- [ ] Fragment animations complete before the next fragment can trigger
+- [x] Each preset (`fade`, `slide`, `zoom`, `none`) animates forwards and backwards
+- [x] Transitions work across both depths (horizontal and vertical)
+- [x] Per-slide transition overrides the deck default
+- [x] `prefers-reduced-motion: reduce` disables or shortens motion
+- [x] Browsers without View Transitions fall back cleanly
+- [x] Rapid key presses during a transition don't skip slides or desync state
+- [x] Fragment animations complete before the next fragment can trigger
 
 ---
 

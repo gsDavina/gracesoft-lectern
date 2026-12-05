@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "meta": { "title": "Transitions", "transition": "slide" },
+  "slides": [
+    { "title": "Start", "blocks": [{ "type": "heading", "text": "Start" }] },
+    { "title": "Fade", "transition": "fade", "blocks": [{ "type": "heading", "text": "Fade" }] },
+    {
+      "title": "Slide (default)",
+      "blocks": [
+        { "type": "heading", "text": "Slide" },
+        { "type": "list", "fragments": true, "items": ["a", "b", "c"] }
+      ],
+      "children": [
+        { "title": "Down", "blocks": [{ "type": "heading", "text": "Child (slide)" }] },
+        {
+          "title": "Down zoom",
+          "transition": "zoom",
+          "blocks": [{ "type": "heading", "text": "Child (zoom)" }]
+        }
+      ]
+    },
+    { "title": "Zoom", "transition": "zoom", "blocks": [{ "type": "heading", "text": "Zoom" }] },
+    { "title": "None", "transition": "none", "blocks": [{ "type": "heading", "text": "None" }] }
+  ]
+}

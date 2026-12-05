@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "meta": { "title": "Demo deck", "author": "GraceSoft", "theme": "light", "transition": "slide" },
+  "features": {
+    "counter": { "format": "h.v/total" },
+    "timing": true,
+    "print": { "notes": "below" }
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "title": "Welcome",
+      "layout": "title",
+      "blocks": [
+        { "type": "heading", "level": 1, "text": "Hello **Lectern**" },
+        { "type": "text", "text": "A *developer-first* slide engine. <b>not bold</b>" }
+      ],
+      "notes": "Welcome everyone. **Smile.**"
+    },
+    {
+      "title": "Fragments",
+      "blocks": [
+        { "type": "heading", "text": "Step by step" },
+        { "type": "list", "fragments": true, "items": ["One", "Two", "Three"] },
+        { "type": "text", "text": "Done!", "fragment": true }
+      ],
+      "notes": "Reveal one at a time."
+    },
+    {
+      "title": "Section",
+      "transition": "zoom",
+      "blocks": [{ "type": "heading", "text": "A section with children" }],
+      "children": [
+        {
+          "title": "Child one",
+          "blocks": [{ "type": "code", "lang": "ts", "code": "const x = 1;\nconsole.log(x);" }]
+        },
+        {
+          "title": "Child two",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "Simplicity is prerequisite for reliability.",
+              "cite": "Edsger W. Dijkstra"
+            },
+            {
+              "type": "image",
+              "src": "assets/pixel.svg",
+              "alt": "A purple card",
+              "caption": "Image block"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Columns",
+      "transition": "fade",
+      "blocks": [
+        {
+          "type": "columns",
+          "columns": [
+            [
+              { "type": "heading", "level": 3, "text": "Left" },
+              { "type": "text", "text": "[Link](https://gracesoft.dev)" }
+            ],
+            [{ "type": "list", "ordered": true, "items": ["a", "b"] }]
+          ]
+        }
+      ]
+    },
+    { "title": "End", "layout": "center", "blocks": [{ "type": "heading", "text": "Thanks" }] }
+  ]
+}

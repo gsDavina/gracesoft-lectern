@@ -10,6 +10,7 @@ export default tseslint.config(
       'test-results/**',
       'playwright-report/**',
       '**/.lectern/**',
+      'e2e/.pages/**',
       'examples/**/dist/**',
     ],
   },

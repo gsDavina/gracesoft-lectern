@@ -8,9 +8,9 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 |---|---|---|
 | M0 Foundations | ✅ Done (owner items open) | npm org / GitHub org / domain need the owner |
 | M1 Deck model | ✅ Done | traversal check lands with the CLI (M8) |
-| M2 Renderer | ⏳ | |
+| M2 Renderer | ✅ Done | |
 | M3 Theming | ⏳ | |
-| M4 Transitions | ⏳ | |
+| M4 Transitions | ✅ Done | |
 | M5 Features | ⏳ | |
 | M6 Presenter | ⏳ | |
 | M7 Print | ⏳ | |
@@ -73,3 +73,35 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 **Tests:** `packages/core/test/{model,inline,stylepath}.test.ts`, 44 tests.
 
 **Deferred to later milestones:** path traversal check (build time, M8); the shared-resolver test across presenter, print and counter (after M6/M7).
+
+---
+
+## M2 — Renderer and navigation · M4 — Transitions and motion
+
+**Done**
+
+- `runtime/render.ts`: DOM-only block renderers (`createElement` + `textContent`) with stable hooks: `data-gs-block`, `data-gs-slide-layout`, `data-gs-fragment`, `data-gs-columns`/`data-gs-column`, `data-gs-fit`, `data-gs-lang`. Each nav entry is rendered as a `.gs-page`, which holds the slide, its notes (for print and presenter) and a page number (for print).
+- `runtime/deck.ts`: `new Deck(el, model, options)`.
+  - Fixed logical canvas (1920×1080 for 16:9; also 4:3, 16:10, 1:1), scaled with CSSOM custom properties (`--gs-scale`) and a ResizeObserver. Letterboxed and centred.
+  - Keyboard: arrows (Right/Left = top level, Down/Up = children, each stepping fragments first), Space/Shift+Space, PageDown/PageUp, `n`/`p`, Home/End, Esc/`o` overview, `f` fullscreen. Keys are ignored in inputs or with modifier keys.
+  - Touch swipe (40px threshold, horizontal = top level, vertical = children).
+  - Hash sync `#/3/2` (1-based; `v` 0 is the parent) and `#/<slide-id>`. History entries are created, so back/forward work. An invalid hash falls back to slide 1 via `replaceState`.
+  - Fragments: block-level `fragment: true` and per-item `list.fragments`. Going back onto a slide shows all its fragments.
+  - Overview grid (Esc): thumbnails are cloned slides, each a button. Arrow keys, Enter and Esc work, focus is trapped inside, and focus returns to the deck on close.
+  - API: `next/prev/right/left/up/down/first/last/goTo(h, v, f)/toggleOverview/destroy`; getters `position`, `index`, `total`, `current`; events via `on()` and DOM `gs:*` CustomEvents (`ready`, `slidechanged`, `fragmentshown`, `fragmenthidden`, `overviewshown`, `overviewhidden`, `themeerror`).
+  - Plugin hook: `deck.use(plugin)` (a plugin may return a teardown), `options.onKey`, and the `onStateChange` hook (used by the presenter, M6). Internal for now.
+  - `aria-live` announcements and `inert`/`aria-hidden` on hidden pages (part of M11 a11y).
+- `runtime/motion.ts`:
+  - `Transitioner` wraps `document.startViewTransition`, sets `data-gs-vt` (preset) and `data-gs-dir` (left/right/up/down) on `<html>`, and skips any in-flight transition before starting the next. The update callback always renders the *latest* state, so rapid input cannot desync.
+  - `FragmentAnimator` uses Motion (`motion/mini`, WAAPI-based) and `complete()`s a running animation before the next one starts.
+  - Reduced motion → `none`. No View Transitions support → instant swap.
+- `styles/engine.css`: cascade layers `gs-engine, gs-theme, gs-print, gs-print-user, gs-user`. Structural rules are `!important` inside `gs-engine` and scoped to `@media screen`, so print can restructure while themes can't. View-transition keyframes for each preset and direction.
+- `boot.ts` → `lectern.iife.js` (11.6 KB gzip): classic script that reads `<script type="application/json" id="gs-deck">`, so it needs no inline JS and works on `file://`.
+
+**Tests:** `e2e/renderer.spec.ts`, `e2e/transitions.spec.ts` (23 Playwright tests). They are served by `e2e/serve.mjs` with a strict CSP header (`default-src 'self'`, no `unsafe-inline`); the run-through test also asserts zero console errors and zero third-party requests. Swipe uses synthetic TouchEvents in Chromium. Mobile Chrome and Safari projects run `@touch` tests when `LECTERN_ALL_BROWSERS=1` (CI).
+
+**Decisions**
+
+- Hash positions are 1-based to match `#/3/2` = slide 3.2 and the `h.v` counter.
+- Right/Down step through remaining fragments before moving (Reveal.js behaviour).
+- Reduced motion turns slide transitions off entirely, not a short fade.
