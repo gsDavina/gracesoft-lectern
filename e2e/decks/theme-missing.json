@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "meta": { "title": "Missing theme", "theme": "themes/does-not-exist.css" },
+  "slides": [{ "blocks": [{ "type": "heading", "text": "Still here" }] }]
+}

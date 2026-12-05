@@ -5,6 +5,7 @@ export * from './model/nav';
 export * from './model/inline';
 export * from './model/timing';
 export * from './model/stylepath';
+export * from './model/themelint';
 export { parseDeck, formatFromFilename, type DeckFormat } from './parse';
 export {
   validateDeck,

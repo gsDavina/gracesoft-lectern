@@ -9,11 +9,11 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 | M0 Foundations | ✅ Done (owner items open) | npm org / GitHub org / domain need the owner |
 | M1 Deck model | ✅ Done | traversal check lands with the CLI (M8) |
 | M2 Renderer | ✅ Done | |
-| M3 Theming | ⏳ | |
+| M3 Theming | ✅ Done | template × theme visuals after M9 |
 | M4 Transitions | ✅ Done | |
-| M5 Features | ⏳ | |
+| M5 Features | ✅ Done | |
 | M6 Presenter | ⏳ | |
-| M7 Print | ⏳ | |
+| M7 Print | ✅ Done | |
 | M8 CLI | ⏳ | |
 | M9 Scaffolder | ⏳ | |
 | M10 Encryption | ⏳ | |
@@ -105,3 +105,21 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 - Hash positions are 1-based to match `#/3/2` = slide 3.2 and the `h.v` counter.
 - Right/Down step through remaining fragments before moving (Reveal.js behaviour).
 - Reduced motion turns slide transitions off entirely, not a short fade.
+
+---
+
+## M3 — Theming · M5 — Toggleable features · M7 — Print stylesheet
+
+**Done**
+
+- **Layers:** `gs-engine → gs-theme → gs-print → gs-print-user → gs-user`, declared in every Lectern stylesheet. Engine structure is `!important` and screen-only; print structure is `!important` in `gs-print`. Since important declarations reverse layer order, neither themes nor unlayered CSS can move, resize or transform the canvas (e2e-tested with layered *and* unlayered attempts).
+- **Tokens:** `--gs-color-*` (13), `--gs-font-*`, type scale, spacing, `--gs-radius-*`, `--gs-progress-height`, `--gs-transition-duration`, `--gs-print-margin`. Published to Tailwind 4 via `@gracesoft/lectern/tailwind.css` (`@theme inline`, e.g. `bg-gs-bg`, `rounded-gs-md`), compiled in a unit test with `tailwindcss` 4.
+- **Built-in themes** (`themes/`): `light`, `dark`, `gracesoft` (brand #372aac, accent title/section slides via slot hooks). They are bundled into `lectern.css` and selected by `data-gs-theme`. Custom themes load via `<link>` (same-origin), with a visible error banner and light fallback if the file is missing.
+- **Theme lint** (`model/themelint.ts`): warns on remote `url()`/`@import`, unlayered themes, and engine selectors. `checkContrast()` gives WCAG AA checks for 7 text/background token pairs. All built-in themes pass.
+- **Docs:** `docs/theming.md` (layers, tokens, slot hooks, Tailwind) and `docs/features-and-print.md`.
+- **Features:** progress (top-level only, `hideOnFirst`), vertical indicator, counter (`h/total`, `h.v`, `h.v/total`), timing (remaining estimate, per-slide `duration` override), and section label (parent title). The cascade is project → deck → slide (slide on/off wins both ways). Chrome is outside the canvas, so there is no layout shift (rects plus pixel comparison).
+- **Print:** named `@page`s per aspect (16:9 → 1920×1080 px, etc.), one page per nav entry in nav order, fragments forced visible, all animations and transitions off, `print-color-adjust` for backgrounds, page numbers, notes `none | below | handout` (A4 portrait).
+
+**Tests:** `packages/core/test/{theme,features}.test.ts`; `e2e/{theming,features,print}.spec.ts`. Print checks use Chromium `page.pdf()`, counting `/Type /Page` and reading `/MediaBox`. Totals: 71 unit + 48 e2e, all green.
+
+**Deferred:** visual-regression snapshots of every *template* × theme (templates arrive in M9). Cross-browser print is a manual spot check.

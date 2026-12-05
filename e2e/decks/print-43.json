@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "meta": { "title": "Four by three", "aspect": "4:3" },
+  "features": { "print": { "backgrounds": false, "pageNumbers": false, "notes": "handout" } },
+  "slides": [
+    { "title": "A", "blocks": [{ "type": "heading", "text": "A" }], "notes": "Notes for **A**" },
+    {
+      "title": "B",
+      "blocks": [{ "type": "heading", "text": "B" }],
+      "children": [{ "blocks": [{ "type": "text", "text": "B.1" }] }]
+    }
+  ]
+}

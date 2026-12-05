@@ -1,0 +1,32 @@
+@layer gs-engine, gs-theme, gs-print, gs-print-user, gs-user;
+
+@layer gs-theme {
+  .gs-deck {
+    --gs-color-accent: rgb(10, 200, 30);
+  }
+  /* Slot hook: quotes only */
+  .gs-deck [data-gs-block='quote'] {
+    color: rgb(200, 0, 0);
+  }
+  /* Attempts to move/resize the canvas (must have no effect) */
+  .gs-canvas {
+    width: 300px !important;
+    left: 0 !important;
+    transform: none !important;
+  }
+}
+
+/* Unsupported escape hatch */
+@layer gs-user {
+  .gs-deck [data-gs-block='heading'] {
+    text-decoration: underline;
+  }
+}
+
+/* Unlayered attempt (also unsupported, also must not move the canvas) */
+.gs-canvas {
+  width: 200px;
+  height: 100px;
+  top: 0;
+  transform: rotate(45deg);
+}

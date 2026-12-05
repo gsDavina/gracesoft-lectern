@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "meta": { "title": "Custom theme", "theme": "themes/custom.css" },
+  "slides": [
+    {
+      "blocks": [
+        { "type": "heading", "text": "Heading" },
+        { "type": "quote", "text": "A quote", "cite": "Someone" },
+        { "type": "text", "text": "Body text" }
+      ]
+    }
+  ]
+}

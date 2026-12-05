@@ -99,12 +99,12 @@
 
 **Goal:** Users can restyle freely without breaking the engine.
 
-- [ ] Cascade layers: `gs-engine` → `gs-theme` → `gs-print` → `gs-user` (unsupported escape hatch)
-- [ ] Publish the token list via `@theme` (`--gs-color-*`, `--gs-font-heading`, `--gs-font-body`, `--gs-slide-padding`, `--gs-radius-*`, `--gs-progress-height`, etc.)
-- [ ] Document slot hooks for the medium tier
-- [ ] Ship 3 built-in themes (e.g. light, dark, one GraceSoft-branded)
-- [ ] Theme loading via `meta.theme`, honouring the style path rules
-- [ ] Theme linting: warn on remote `url()` references
+- [x] Cascade layers: `gs-engine` → `gs-theme` → `gs-print` → `gs-user` (unsupported escape hatch)
+- [x] Publish the token list via `@theme` (`--gs-color-*`, `--gs-font-heading`, `--gs-font-body`, `--gs-slide-padding`, `--gs-radius-*`, `--gs-progress-height`, etc.)
+- [x] Document slot hooks for the medium tier
+- [x] Ship 3 built-in themes (e.g. light, dark, one GraceSoft-branded)
+- [x] Theme loading via `meta.theme`, honouring the style path rules
+- [x] Theme linting: warn on remote `url()` references
 
 **Exit criteria:** Every template renders correctly with every built-in theme; no theme can move or resize the canvas.
 
@@ -128,12 +128,12 @@
 
 **Goal:** Everything in `features` works and can be switched off.
 
-- [ ] Progress bar for top-level slides, with `hideOnFirst`
-- [ ] Vertical indicator when the current slide has children
-- [ ] Slide counter with formats `h/total`, `h.v`, `h.v/total`
-- [ ] Presenting time: estimate from word count plus base seconds per slide; per-slide `duration` override
-- [ ] Section label (breadcrumb) derived from the parent slide's `title`
-- [ ] Each feature independently toggleable at project, deck and slide level
+- [x] Progress bar for top-level slides, with `hideOnFirst`
+- [x] Vertical indicator when the current slide has children
+- [x] Slide counter with formats `h/total`, `h.v`, `h.v/total`
+- [x] Presenting time: estimate from word count plus base seconds per slide; per-slide `duration` override
+- [x] Section label (breadcrumb) derived from the parent slide's `title`
+- [x] Each feature independently toggleable at project, deck and slide level
 
 **Exit criteria:** Every toggle combination renders without layout shift.
 
@@ -157,12 +157,12 @@
 
 **Goal:** Reliable print/PDF output with minimal user freedom.
 
-- [ ] Print stylesheet generated from theme tokens
-- [ ] One slide per page; `@page` sized to the deck aspect ratio
-- [ ] All fragments visible; transitions disabled
-- [ ] Vertical slides flattened in navigation order
-- [ ] Exposed options only: `--gs-print-margin`, backgrounds on/off, page numbers on/off, notes (`none` | `below` | `handout`)
-- [ ] User overrides confined to `@layer gs-print-user` (unsupported)
+- [x] Print stylesheet generated from theme tokens
+- [x] One slide per page; `@page` sized to the deck aspect ratio
+- [x] All fragments visible; transitions disabled
+- [x] Vertical slides flattened in navigation order
+- [x] Exposed options only: `--gs-print-margin`, backgrounds on/off, page numbers on/off, notes (`none` | `below` | `handout`)
+- [x] User overrides confined to `@layer gs-print-user` (unsupported)
 
 **Exit criteria:** Browser print-to-PDF of every example deck matches the expected page count and order.
 

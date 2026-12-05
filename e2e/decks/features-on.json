@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Features on"
+  },
+  "features": {
+    "progress": {
+      "hideOnFirst": true
+    },
+    "verticalIndicator": true,
+    "counter": {
+      "format": "h.v/total"
+    },
+    "timing": {
+      "enabled": true,
+      "wordsPerMinute": 120,
+      "secondsPerSlide": 10
+    },
+    "sectionLabel": true
+  },
+  "slides": [
+    {
+      "title": "Intro",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Intro"
+        },
+        {
+          "type": "text",
+          "text": "Some words here to estimate."
+        }
+      ]
+    },
+    {
+      "title": "Parent",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Parent"
+        }
+      ],
+      "children": [
+        {
+          "title": "Child",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "child"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Untitled parent"
+        }
+      ],
+      "children": [
+        {
+          "blocks": [
+            {
+              "type": "text",
+              "text": "orphan child"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Quiet",
+      "features": {
+        "counter": false,
+        "progress": false
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Quiet slide"
+        }
+      ]
+    },
+    {
+      "title": "Loud",
+      "features": {
+        "sectionLabel": true
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Loud"
+        }
+      ]
+    }
+  ]
+}

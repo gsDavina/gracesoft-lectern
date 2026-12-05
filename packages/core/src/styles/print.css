@@ -137,6 +137,10 @@
       break-inside: avoid;
     }
 
+    .gs-page-number,
+    .gs-notes {
+      display: none !important;
+    }
     .gs-deck[data-gs-print-page-numbers='true'] .gs-page-number {
       display: block !important;
       position: absolute;

@@ -13,6 +13,7 @@ export default async function globalSetup(): Promise<void> {
   cpSync(resolve(core, 'lectern.iife.js'), resolve(out, 'lectern.js'));
   cpSync(resolve(core, 'lectern.css'), resolve(out, 'lectern.css'));
   cpSync(resolve(here, 'decks/assets'), resolve(out, 'assets'), { recursive: true });
+  cpSync(resolve(here, 'decks/themes'), resolve(out, 'themes'), { recursive: true });
   for (const f of readdirSync(resolve(here, 'decks'))) {
     if (!/\.(json|md)$/.test(f)) continue;
     const res = model.parseDeck(readFileSync(resolve(here, 'decks', f), 'utf8'), { filename: f });

@@ -80,13 +80,13 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 ## M3 — Theming
 
 - [ ] Each built-in theme renders every template correctly (visual regression snapshots)
-- [ ] Changing a token updates the expected elements only
-- [ ] A theme attempting to set canvas size, position or transform has no effect (engine layer wins)
-- [ ] Slot-hook styling applies to the intended blocks only
-- [ ] `@layer gs-user` overrides apply but are flagged as unsupported in docs
-- [ ] Theme with remote `url()` triggers a `validate` warning
-- [ ] Missing theme file produces a clear error, not a blank deck
-- [ ] Built-in themes meet WCAG AA contrast for text tokens
+- [x] Changing a token updates the expected elements only
+- [x] A theme attempting to set canvas size, position or transform has no effect (engine layer wins)
+- [x] Slot-hook styling applies to the intended blocks only
+- [x] `@layer gs-user` overrides apply but are flagged as unsupported in docs
+- [x] Theme with remote `url()` triggers a `validate` warning
+- [x] Missing theme file produces a clear error, not a blank deck
+- [x] Built-in themes meet WCAG AA contrast for text tokens
 
 ---
 
@@ -104,15 +104,15 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ## M5 — Toggleable features
 
-- [ ] Progress bar reflects top-level position only
-- [ ] `hideOnFirst: true` hides the bar on slide 1 and shows it from slide 2
-- [ ] Vertical indicator appears only on slides with children
-- [ ] Counter formats render correctly: `h/total`, `h.v`, `h.v/total`
-- [ ] Presenting-time estimate matches the formula for fixture decks
-- [ ] Per-slide `duration` overrides the estimate
-- [ ] Section label shows the parent `title`; absent when the parent has no title
-- [ ] Every feature can be disabled at project, deck and slide level
-- [ ] Toggling features causes no layout shift on the canvas (visual regression)
+- [x] Progress bar reflects top-level position only
+- [x] `hideOnFirst: true` hides the bar on slide 1 and shows it from slide 2
+- [x] Vertical indicator appears only on slides with children
+- [x] Counter formats render correctly: `h/total`, `h.v`, `h.v/total`
+- [x] Presenting-time estimate matches the formula for fixture decks
+- [x] Per-slide `duration` overrides the estimate
+- [x] Section label shows the parent `title`; absent when the parent has no title
+- [x] Every feature can be disabled at project, deck and slide level
+- [x] Toggling features causes no layout shift on the canvas (visual regression)
 
 ---
 
@@ -133,14 +133,14 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ## M7 — Print stylesheet
 
-- [ ] One slide per printed page
-- [ ] `@page` size matches the deck aspect ratio
-- [ ] All fragments visible in print
-- [ ] No transitions or animations in print
-- [ ] Vertical slides appear in navigation order
-- [ ] Backgrounds on/off option works (`print-color-adjust`)
-- [ ] Page numbers on/off option works
-- [ ] Notes modes render correctly: `none`, `below`, `handout`
+- [x] One slide per printed page
+- [x] `@page` size matches the deck aspect ratio
+- [x] All fragments visible in print
+- [x] No transitions or animations in print
+- [x] Vertical slides appear in navigation order
+- [x] Backgrounds on/off option works (`print-color-adjust`)
+- [x] Page numbers on/off option works
+- [x] Notes modes render correctly: `none`, `below`, `handout`
 - [ ] Page count matches slide count for every example deck
 - [ ] Print output in Chromium, Firefox and WebKit **(manual spot check)**
 
