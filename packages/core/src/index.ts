@@ -7,6 +7,15 @@ export {
   type DeckPlugin,
 } from './runtime/deck';
 export { renderBlock, renderSlide } from './runtime/render';
+export {
+  audienceSync,
+  mountPresenter,
+  SyncChannel,
+  pace,
+  expectedElapsed,
+  isPresenterUrl,
+  type PresenterView,
+} from './runtime/presenter';
 export { counterText, progressFraction, sectionLabel, featureEnabled } from './runtime/features';
 export { navOrder, type NavEntry } from './model/nav';
 export {

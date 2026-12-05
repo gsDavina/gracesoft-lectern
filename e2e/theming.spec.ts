@@ -58,7 +58,9 @@ test('@layer gs-user overrides apply (unsupported escape hatch)', async ({ page 
 test('missing theme file produces a clear error, not a blank deck', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/e2e/.pages/theme-missing.html');
-  await expect(page.locator('.gs-error')).toContainText('could not be loaded');
+  await expect(page.locator('.gs-error:not(.gs-presenter-blocked)')).toContainText(
+    'could not be loaded',
+  );
   await expect(page.locator('.gs-page[data-gs-current] h2')).toHaveText('Still here');
   await expect(page.locator('.gs-deck')).toHaveAttribute('data-gs-theme', 'light');
   expect(errors.some((e) => e.includes('[lectern] Theme stylesheet'))).toBe(true);

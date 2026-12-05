@@ -143,11 +143,11 @@
 
 **Goal:** A presenter view comparable to Reveal.js, with no server.
 
-- [ ] Presenter window opened via `window.open`
-- [ ] Sync between windows via `BroadcastChannel`
-- [ ] Shows current slide, next slide (from the shared navigation order), notes, clock and elapsed time against the estimate
-- [ ] Controls in either window stay in sync
-- [ ] Works on static hosting and `file://`
+- [x] Presenter window opened via `window.open`
+- [x] Sync between windows via `BroadcastChannel`
+- [x] Shows current slide, next slide (from the shared navigation order), notes, clock and elapsed time against the estimate
+- [x] Controls in either window stay in sync
+- [x] Works on static hosting and `file://`
 
 **Exit criteria:** Navigating from either window keeps both in sync across a full deck run-through.
 

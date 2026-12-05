@@ -52,7 +52,7 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 - [x] Resolver returns 1 → 1.1 → 1.2 → 2 for nested decks
 - [x] Decks with no children resolve linearly
-- [ ] The same resolver output is used by presenter preview, print order and counter (shared-utility test)
+- [x] The same resolver output is used by presenter preview, print order and counter (shared-utility test)
 
 ---
 
@@ -118,16 +118,16 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ## M6 — Presenter view and speaker notes
 
-- [ ] Presenter window opens from a keyboard shortcut and a button
-- [ ] Navigating in the audience window updates the presenter window
-- [ ] Navigating in the presenter window updates the audience window
-- [ ] "Next slide" preview follows the shared navigation order, including child slides
-- [ ] Notes render with inline Markdown and HTML escaped
-- [ ] Clock and elapsed timer run; timer can be paused/reset
-- [ ] Elapsed vs estimated time indicator is accurate
-- [ ] Works on static hosting and on `file://`
-- [ ] Closing and reopening the presenter window resyncs to the current slide
-- [ ] Popup blocked: user sees a clear message **(manual + e2e)**
+- [x] Presenter window opens from a keyboard shortcut and a button
+- [x] Navigating in the audience window updates the presenter window
+- [x] Navigating in the presenter window updates the audience window
+- [x] "Next slide" preview follows the shared navigation order, including child slides
+- [x] Notes render with inline Markdown and HTML escaped
+- [x] Clock and elapsed timer run; timer can be paused/reset
+- [x] Elapsed vs estimated time indicator is accurate
+- [x] Works on static hosting and on `file://`
+- [x] Closing and reopening the presenter window resyncs to the current slide
+- [x] Popup blocked: user sees a clear message **(manual + e2e)**
 
 ---
 

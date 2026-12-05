@@ -553,3 +553,115 @@
     transform: translateY(-100%);
   }
 }
+
+/* Presenter button and presenter view */
+@layer gs-engine {
+  .gs-presenter-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    padding: 6px 10px;
+    border: 1px solid color-mix(in srgb, var(--gs-color-chrome) 60%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--gs-color-letterbox) 70%, transparent);
+    color: #fff;
+    font: 13px/1 var(--gs-font-body);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  .gs-deck:hover .gs-presenter-button,
+  .gs-presenter-button:focus-visible {
+    opacity: 1;
+  }
+  .gs-presenter-blocked[hidden] {
+    display: none;
+  }
+
+  :root[data-gs-presenter],
+  :root[data-gs-presenter] body {
+    height: 100%;
+    margin: 0;
+    background: #101014;
+    color: #ececf1;
+  }
+  .gs-presenter {
+    box-sizing: border-box;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'current next'
+      'current notes'
+      'timer timer';
+    gap: 16px;
+    padding: 16px;
+    font:
+      16px/1.45 system-ui,
+      sans-serif;
+  }
+  .gs-presenter h2 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #a3a3b2;
+  }
+  .gs-presenter-current {
+    grid-area: current;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+  }
+  .gs-presenter-next {
+    grid-area: next;
+  }
+  .gs-presenter-notes {
+    grid-area: notes;
+    overflow: auto;
+    font-size: 20px;
+  }
+  .gs-presenter-timer {
+    grid-area: timer;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .gs-presenter-clock,
+  .gs-presenter-elapsed {
+    font-size: 28px;
+    font-weight: 600;
+  }
+  .gs-presenter-pace[data-gs-pace='behind'] {
+    color: #ffb4ab;
+  }
+  .gs-presenter-pace[data-gs-pace='ahead'] {
+    color: #a8e6a1;
+  }
+  .gs-presenter-timer button {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #44445a;
+    background: #1e1e28;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .gs-presenter-deck {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--gs-presenter-ratio, 16 / 9);
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .gs-presenter-deck .gs-presenter-button {
+    display: none;
+  }
+  .gs-presenter-end {
+    color: #a3a3b2;
+  }
+}

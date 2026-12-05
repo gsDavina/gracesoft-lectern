@@ -12,7 +12,7 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 | M3 Theming | ✅ Done | template × theme visuals after M9 |
 | M4 Transitions | ✅ Done | |
 | M5 Features | ✅ Done | |
-| M6 Presenter | ⏳ | |
+| M6 Presenter | ✅ Done | |
 | M7 Print | ✅ Done | |
 | M8 CLI | ⏳ | |
 | M9 Scaffolder | ⏳ | |
@@ -123,3 +123,18 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 **Tests:** `packages/core/test/{theme,features}.test.ts`; `e2e/{theming,features,print}.spec.ts`. Print checks use Chromium `page.pdf()`, counting `/Type /Page` and reading `/MediaBox`. Totals: 71 unit + 48 e2e, all green.
 
 **Deferred:** visual-regression snapshots of every *template* × theme (templates arrive in M9). Cross-browser print is a manual spot check.
+
+---
+
+## M6 — Presenter view and speaker notes
+
+**Done**
+
+- `runtime/presenter.ts`:
+  - `audienceSync()` deck plugin: the `S` key or a hover/focus-visible **Presenter** button opens `?presenter` via `window.open`. A blocked popup shows an `role="alert"` notice explaining how to allow pop-ups.
+  - `SyncChannel`: `postMessage` through the popup / `window.opener` references (works on `file://`, where the target origin is `*` and incoming messages must report the page's own origin) plus `BroadcastChannel` on http(s), so either window can reload and resync. Messages carry a deck key (path + title) and ids for de-duplication. Remote state is applied without echo.
+  - `mountPresenter()`: current slide (full `Deck`, keyboard and touch enabled, so it is a full controller), next-slide preview (a second `Deck` positioned at `order[index + 1]` from the shared resolver, with "End of deck" at the end), notes (inline Markdown, DOM-rendered, HTML escaped), wall clock, elapsed timer with Pause/Resume and Reset, total estimate, and pace (ahead / behind / on time) against the cumulative estimate up to the current slide.
+  - The model is only ever handed (on request) to the window this page opened, never over BroadcastChannel. Groundwork for encrypted decks (M10).
+- `boot.ts` detects `?presenter` and mounts the presenter view; otherwise it mounts the deck plus `audienceSync`.
+
+**Tests:** `e2e/presenter.spec.ts` (8). Covers key and button open, both-way sync including fragments, next preview through children, escaped notes, clock/timer/pause/reset/pace (Playwright fake clock), close/reopen resync, blocked popup, and `file://`. `packages/core/test/shared-resolver.test.ts` proves the renderer, print order, counter and presenter preview share `navOrder()`.

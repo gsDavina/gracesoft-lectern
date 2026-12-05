@@ -24,7 +24,7 @@
         { "type": "list", "fragments": true, "items": ["One", "Two", "Three"] },
         { "type": "text", "text": "Done!", "fragment": true }
       ],
-      "notes": "Reveal one at a time."
+      "notes": "Reveal one at a time. <script>alert(1)</script> <img src=x onerror=alert(1)>"
     },
     {
       "title": "Section",
