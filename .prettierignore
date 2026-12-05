@@ -1,0 +1,9 @@
+dist
+node_modules
+pnpm-lock.yaml
+_internal-docs/assets
+coverage
+test-results
+playwright-report
+.changeset/*.md
+_internal-docs

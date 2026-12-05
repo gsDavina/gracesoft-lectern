@@ -1,0 +1,32 @@
+{
+  "name": "@gracesoft/lectern-cli",
+  "version": "0.1.0",
+  "description": "Lectern CLI: dev, build, new, validate, convert.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "lectern": "./bin/lectern.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "templates",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-templates.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@gracesoft/lectern": "workspace:*"
+  }
+}

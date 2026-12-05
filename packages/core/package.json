@@ -1,0 +1,47 @@
+{
+  "name": "@gracesoft/lectern",
+  "version": "0.1.0",
+  "description": "Developer-first slide engine: JSON or Markdown decks, tokenised theming, zero-HTML content.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./model": {
+      "types": "./dist/types/model.d.ts",
+      "import": "./dist/model.js"
+    },
+    "./crypto": {
+      "types": "./dist/types/crypto.d.ts",
+      "import": "./dist/crypto.js"
+    },
+    "./lectern.iife.js": "./dist/lectern.iife.js",
+    "./lectern.css": "./dist/lectern.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./themes/*": "./dist/themes/*",
+    "./schema.json": "./dist/schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vite build && vite build -c vite.iife.config.ts && node scripts/postbuild.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "yaml": "^2.8.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}

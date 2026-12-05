@@ -1,0 +1,32 @@
+{
+  "name": "create-lectern",
+  "version": "0.1.0",
+  "description": "Scaffold a new GraceSoft Lectern project.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-lectern": "./bin/create-lectern.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "templates",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../cli/scripts/copy-templates.mjs .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@gracesoft/lectern": "workspace:*"
+  }
+}
