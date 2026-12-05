@@ -15,10 +15,13 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "changeset": "changeset",
-    "pack:dry": "pnpm -r --filter ./packages/** exec npm pack --dry-run"
+    "pack:dry": "node scripts/check-pack.mjs",
+    "size": "node scripts/check-size.mjs",
+    "docs:build": "cd docs/site && node ../../packages/cli/bin/lectern.js build",
+    "docs:validate": "cd docs/site && node ../../packages/cli/bin/lectern.js validate"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.10.0",
+    "@axe-core/playwright": "^4.14.1",
     "@changesets/cli": "^2.29.0",
     "@eslint/js": "^9.0.0",
     "@playwright/test": "1.65.2",
@@ -30,6 +33,6 @@
     "tailwindcss": "^4.1",
     "typescript": "^5.9.0",
     "typescript-eslint": "^8.0.0",
-    "vitest": "^3.2.0"
+    "vitest": "^4.1.12"
   }
 }

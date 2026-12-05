@@ -617,10 +617,15 @@ export class Deck {
           class: 'gs-overview-item',
           'data-gs-index': String(i),
           'data-gs-current': i === this.idx ? '' : undefined,
-          'aria-label': `Slide ${entry.label}${title ? `: ${title}` : ''}`,
           'aria-current': i === this.idx ? 'true' : undefined,
         },
-        [thumb, h(doc, 'span', { class: 'gs-overview-label' }, [entry.label])],
+        // Name comes from content (no aria-label), so it always contains the visible label.
+        [
+          thumb,
+          h(doc, 'span', { class: 'gs-sr-only' }, ['Slide ']),
+          h(doc, 'span', { class: 'gs-overview-label' }, [entry.label]),
+          ...(title ? [h(doc, 'span', { class: 'gs-sr-only' }, [`: ${title}`])] : []),
+        ],
       );
       btn.addEventListener('click', () => this.selectFromOverview(i));
       grid.append(

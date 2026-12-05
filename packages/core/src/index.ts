@@ -35,4 +35,8 @@ export {
 export { CANVAS } from './model/defaults.js';
 export type * from './model/types.js';
 
-export const VERSION = '0.1.0';
+declare const __LECTERN_VERSION__: string | undefined;
+
+/** Package version, injected at build time. */
+export const VERSION: string =
+  typeof __LECTERN_VERSION__ === 'string' ? __LECTERN_VERSION__ : '0.0.0-dev';

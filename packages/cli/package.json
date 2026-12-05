@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Lectern CLI: dev, build, new, validate, convert.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gsDavina/gracesoft-lectern.git",
+    "directory": "packages/cli"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "type": "module",
   "bin": {
     "lectern": "./bin/lectern.js"
@@ -20,7 +28,8 @@
     "bin",
     "dist",
     "templates",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/copy-templates.mjs",
@@ -29,5 +38,9 @@
   "dependencies": {
     "@gracesoft/lectern": "workspace:*",
     "jiti": "^2.7.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

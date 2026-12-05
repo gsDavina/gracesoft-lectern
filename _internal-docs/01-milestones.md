@@ -222,11 +222,11 @@
 
 **Goal:** Ship something you would stake GraceSoft's security reputation on.
 
-- [ ] Accessibility pass: `aria-live` slide announcements, focus management, keyboard-only use, contrast checks on built-in themes
-- [ ] Verified to run under a strict CSP (no inline scripts or styles required)
-- [ ] Performance budget for the core bundle (set a target size)
-- [ ] Documentation site — built with Lectern itself where sensible
-- [ ] Migration notes and schema versioning policy
+- [x] Accessibility pass: `aria-live` slide announcements, focus management, keyboard-only use, contrast checks on built-in themes
+- [x] Verified to run under a strict CSP (no inline scripts or styles required)
+- [x] Performance budget for the core bundle (set a target size)
+- [x] Documentation site — built with Lectern itself where sensible
+- [x] Migration notes and schema versioning policy
 - [ ] Publish 1.0 to npm; announce
 
 **Exit criteria:** The full test checklist passes; 1.0 is published.

@@ -141,7 +141,7 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 - [x] Backgrounds on/off option works (`print-color-adjust`)
 - [x] Page numbers on/off option works
 - [x] Notes modes render correctly: `none`, `below`, `handout`
-- [ ] Page count matches slide count for every example deck
+- [x] Page count matches slide count for every example deck
 - [ ] Print output in Chromium, Firefox and WebKit **(manual spot check)**
 
 ---
@@ -213,28 +213,28 @@ Companion to `MILESTONES.md`. Each section maps to a milestone. Tick an item whe
 
 ### Accessibility
 
-- [ ] axe-core reports no violations on every example deck and the presenter view
-- [ ] Slide changes are announced via `aria-live`
-- [ ] Focus moves predictably on navigation; no focus traps
+- [x] axe-core reports no violations on every example deck and the presenter view
+- [x] Slide changes are announced via `aria-live`
+- [x] Focus moves predictably on navigation; no focus traps
 - [ ] Full deck usable with keyboard only **(manual)**
 - [ ] Screen reader pass with VoiceOver and NVDA **(manual)**
 
 ### Security
 
-- [ ] Decks run under a strict CSP: `default-src 'self'`, no `unsafe-inline`, no `unsafe-eval`
-- [ ] No third-party network requests at runtime (network log check)
-- [ ] Dependency audit clean (`pnpm audit`); lockfile committed
-- [ ] Published tarballs contain only intended files (`npm pack --dry-run` check)
+- [x] Decks run under a strict CSP: `default-src 'self'`, no `unsafe-inline`, no `unsafe-eval`
+- [x] No third-party network requests at runtime (network log check)
+- [x] Dependency audit clean (`pnpm audit`); lockfile committed
+- [x] Published tarballs contain only intended files (`npm pack --dry-run` check)
 
 ### Performance
 
-- [ ] Core bundle stays within the agreed size budget (CI check)
-- [ ] 100-slide fixture deck loads and navigates without jank
-- [ ] Large images are lazy-loaded off-screen
+- [x] Core bundle stays within the agreed size budget (CI check)
+- [x] 100-slide fixture deck loads and navigates without jank
+- [x] Large images are lazy-loaded off-screen
 
 ### Release
 
-- [ ] Docs site builds and every code sample runs
-- [ ] Changelog and migration notes written
+- [x] Docs site builds and every code sample runs
+- [x] Changelog and migration notes written
 - [ ] Packages publish under `@gracesoft` with provenance
 - [ ] Fresh-machine smoke test: `npm create lectern@latest` → build → open deck **(manual)**

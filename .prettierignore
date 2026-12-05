@@ -12,3 +12,4 @@ templates/**/*.md
 examples/**/*.md
 **/__snapshots__
 e2e/.pages
+docs/site/**/*.md

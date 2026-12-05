@@ -14,13 +14,18 @@
     --gs-color-code-bg: #19133f;
     --gs-color-code-fg: #f7f6ff;
     --gs-color-letterbox: #0d0a24;
-    --gs-color-chrome: #9d97c9;
+    --gs-color-chrome: #6a6496;
     --gs-radius-md: 16px;
     --gs-font-weight-heading: 800;
   }
   .gs-deck[data-gs-theme='gracesoft'] [data-gs-block='heading'] {
     color: var(--gs-color-accent);
     letter-spacing: -0.01em;
+  }
+  /* Chrome sits over the accent background on title and section slides. */
+  .gs-deck[data-gs-theme='gracesoft'][data-gs-layout='title'],
+  .gs-deck[data-gs-theme='gracesoft'][data-gs-layout='section'] {
+    --gs-color-chrome: #dcd8ff;
   }
   .gs-deck[data-gs-theme='gracesoft'] .gs-slide[data-gs-slide-layout='title'],
   .gs-deck[data-gs-theme='gracesoft'] .gs-slide[data-gs-slide-layout='section'] {

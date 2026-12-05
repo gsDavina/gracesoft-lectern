@@ -1,0 +1,99 @@
+{
+  "$schema": "../../../../packages/core/dist/schema.json",
+  "version": 1,
+  "meta": { "title": "The deck format", "transition": "fade" },
+  "slides": [
+    {
+      "title": "The deck format",
+      "layout": "title",
+      "blocks": [
+        { "type": "heading", "level": 1, "text": "The deck format" },
+        { "type": "text", "text": "Schema v1 · JSON and Markdown" }
+      ]
+    },
+    {
+      "title": "Shape",
+      "blocks": [
+        { "type": "heading", "text": "A deck is data" },
+        {
+          "type": "code",
+          "lang": "json",
+          "code": "{\n  \"version\": 1,\n  \"meta\": { \"title\": \"My talk\", \"theme\": \"dark\" },\n  \"slides\": [\n    { \"title\": \"Hello\", \"blocks\": [{ \"type\": \"heading\", \"text\": \"Hello\" }] }\n  ]\n}"
+        }
+      ],
+      "notes": "Point out that the same model comes from Markdown."
+    },
+    {
+      "title": "Blocks",
+      "layout": "section",
+      "blocks": [{ "type": "heading", "level": 1, "text": "Blocks" }],
+      "children": [
+        {
+          "title": "Text and lists",
+          "blocks": [
+            { "type": "heading", "text": "Text and lists" },
+            {
+              "type": "text",
+              "text": "Inline Markdown: **bold**, *em*, `code`, [links](https://example.com)."
+            },
+            {
+              "type": "list",
+              "items": ["Lists can reveal", "one item", "at a time"],
+              "fragments": true
+            }
+          ]
+        },
+        {
+          "title": "Columns",
+          "blocks": [
+            { "type": "heading", "text": "Columns" },
+            {
+              "type": "columns",
+              "columns": [
+                [
+                  { "type": "heading", "level": 3, "text": "JSON" },
+                  { "type": "list", "items": ["Every feature", "Nested slides", "Fragments"] }
+                ],
+                [
+                  { "type": "heading", "level": 3, "text": "Markdown" },
+                  { "type": "list", "items": ["Quick to write", "Flat", "Converts to JSON"] }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Quotes and code",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "Simplicity is prerequisite for reliability.",
+              "cite": "Edsger W. Dijkstra"
+            },
+            { "type": "code", "lang": "sh", "code": "lectern convert decks/talk/deck.md" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Layouts",
+      "layout": "split",
+      "blocks": [
+        { "type": "heading", "text": "Layouts" },
+        { "type": "text", "text": "`default`, `title`, `section`, `center` and `split`." },
+        { "type": "list", "items": ["Set per slide", "Styled by the theme", "Never by raw CSS"] }
+      ]
+    },
+    {
+      "title": "Errors",
+      "blocks": [
+        { "type": "heading", "text": "Errors you can act on" },
+        {
+          "type": "code",
+          "lang": "text",
+          "code": "slide 3.2, block 1: unknown block type \"imgae\" (did you mean \"image\"?)"
+        }
+      ]
+    }
+  ]
+}

@@ -22,6 +22,7 @@ export default async function globalSetup(): Promise<void> {
   }
   writeFileSync(resolve(out, 'page.css'), 'html,body{margin:0;height:100%;background:#000}\n');
   writeTemplatePages(out, model);
+  writePerfPage(out, model);
   await buildExamples();
 }
 
@@ -53,6 +54,33 @@ function writeTemplatePages(out: string, model: any): void {
       writePage(out, `tpl-${t}-${theme}`, res.deck);
     }
   }
+}
+
+/** 100 navigable slides (80 top-level, 20 vertical) with an image, list and code on each. */
+function writePerfPage(out: string, model: any): void {
+  const slide = (n: string) => ({
+    title: `Slide ${n}`,
+    blocks: [
+      { type: 'heading', text: `Slide ${n}` },
+      {
+        type: 'list',
+        items: ['One **bold** point', 'Two `code` point', 'Three [link](https://example.com)'],
+        fragments: true,
+      },
+      { type: 'image', src: `assets/pixel.svg?slide=${n}`, alt: `Figure ${n}` },
+      { type: 'code', lang: 'ts', code: `const n = ${JSON.stringify(n)};` },
+    ],
+    notes: `Notes for ${n}`,
+  });
+  const slides = Array.from({ length: 80 }, (_, i) => ({
+    ...slide(String(i + 1)),
+    children: i % 8 === 0 ? [1, 2].map((v) => slide(`${i + 1}.${v}`)) : [],
+  }));
+  const res = model.parseDeck(JSON.stringify({ version: 1, meta: { title: 'Perf' }, slides }), {
+    format: 'json',
+  });
+  if (!res.ok) throw new Error(`perf deck: ${JSON.stringify(res.errors)}`);
+  writePage(out, 'perf-100', res.deck);
 }
 
 export const EXAMPLE_PASSPHRASE = 'example passphrase';

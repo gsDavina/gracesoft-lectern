@@ -109,6 +109,7 @@ export function contrastRatio(a: string, b: string): number | null {
 export const CONTRAST_PAIRS: Array<[fg: string, bg: string]> = [
   ['--gs-color-fg', '--gs-color-bg'],
   ['--gs-color-muted', '--gs-color-bg'],
+  ['--gs-color-chrome', '--gs-color-bg'],
   ['--gs-color-link', '--gs-color-bg'],
   ['--gs-color-accent', '--gs-color-bg'],
   ['--gs-color-accent-fg', '--gs-color-accent'],

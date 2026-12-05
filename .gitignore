@@ -166,3 +166,5 @@ packages/create-lectern/templates/
 e2e/.pages/
 examples/*/dist/
 examples/*/.lectern/
+docs/site/dist/
+docs/site/.lectern/

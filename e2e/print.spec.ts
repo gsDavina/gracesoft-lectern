@@ -118,3 +118,19 @@ for (const deck of ['demo', 'transitions', 'features-on', 'theme-custom']) {
     expect((await pdf(page)).pages).toBe(total);
   });
 }
+
+test('page count matches slide count for every example deck (and the 100-slide fixture)', async ({
+  page,
+}) => {
+  test.slow();
+  for (const url of [
+    '/examples/multi-deck/dist/keynote/index.html',
+    '/examples/multi-deck/dist/lightning/index.html',
+    '/e2e/.pages/perf-100.html',
+  ]) {
+    await open(page, url);
+    await setAttr(page, 'data-gs-print-notes', 'none');
+    const slides = await page.locator('.gs-page').count();
+    expect((await pdf(page)).pages, url).toBe(slides);
+  }
+});

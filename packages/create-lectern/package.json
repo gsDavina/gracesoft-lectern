@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Scaffold a new GraceSoft Lectern project.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gsDavina/gracesoft-lectern.git",
+    "directory": "packages/create-lectern"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "type": "module",
   "bin": {
     "create-lectern": "./bin/create-lectern.js"
@@ -19,7 +27,8 @@
   "files": [
     "bin",
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -29,5 +38,9 @@
     "@clack/prompts": "^1.9.0",
     "@gracesoft/lectern": "workspace:*",
     "@gracesoft/lectern-cli": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

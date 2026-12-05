@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Developer-first slide engine: JSON or Markdown decks, tokenised theming, zero-HTML content.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gsDavina/gracesoft-lectern.git",
+    "directory": "packages/core"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -31,7 +39,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "vite build && vite build -c vite.iife.config.ts && node scripts/postbuild.mjs && tsc -p tsconfig.build.json",
@@ -44,5 +53,9 @@
   },
   "devDependencies": {
     "vite": "^7.1.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
