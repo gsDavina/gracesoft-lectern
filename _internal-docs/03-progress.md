@@ -275,3 +275,14 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 - Firefox/WebKit runs of the new specs: those browsers aren't installed locally (installing them is a download), so they run first in CI (`LECTERN_ALL_BROWSERS=1`).
 - Visual baselines exist for Windows/Chromium only. On other platforms `updateSnapshots: 'missing'` records rather than compares. Commit Linux baselines from a CI artifact to turn on regression checks there.
 - "Runs on Windows, macOS and Linux": awaiting the first green CI run (I can't see Actions results here; `gh` isn't authenticated).
+
+---
+
+## Verification pass · 6 Dec 2026
+
+Re-ran the full suite on a fresh Windows install of `main` (`0f1610f`), with nothing changed:
+
+- `pnpm build`, `pnpm typecheck`, `pnpm test` (212 passed), `pnpm test:e2e` (100 passed, Chromium), `pnpm size` (all within budget), `pnpm pack:dry`, `pnpm docs:validate` (3 decks, 0 errors).
+- `pnpm lint` / `pnpm format:check` are clean on tracked files. In a checkout that also has untracked folders (for example a `vendor/` left by another project), those folders are linted too. Lint from a clean clone.
+
+Every remaining open item still needs the owner or a person: npm org and names, the GitHub org repo and domain, publishing 1.0, the manual a11y/print/smoke checks, and a green CI run across all three operating systems (Actions results aren't visible without `gh` auth).
