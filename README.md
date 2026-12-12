@@ -27,6 +27,22 @@ npm run dev
 | [`@gracesoft/lectern-cli`](packages/cli)    | `lectern dev / build / new / validate / convert`                 |
 | [`@gracesoft/lectern`](packages/core)       | Deck model, parser, JSON Schema, browser runtime, themes, crypto |
 
+## Examples
+
+| Example                                      | What it shows                                                                                                                             |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [`examples/acme-intro`](examples/acme-intro) | A 14-slide introduction to a fictitious company, with a custom theme and a call to action. Its README lists which slide uses each feature |
+| [`examples/multi-deck`](examples/multi-deck) | Three decks sharing one config: JSON with a custom theme, Markdown, and a passphrase-protected deck                                       |
+
+To run one from a clone of this repo (use pnpm; `npm install` skips the workspace packages):
+
+```sh
+pnpm install
+pnpm build
+cd examples/acme-intro
+node ../../packages/cli/bin/lectern.js dev
+```
+
 ## Presenting
 
 | Key                          | Action                                   |

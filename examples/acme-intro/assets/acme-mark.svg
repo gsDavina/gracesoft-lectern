@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <!-- An "A" built from two shelf uprights and a shelf. -->
+  <path fill="#14241c" d="M128 0h64l96 240h-62L160 72 94 240H32z"/>
+  <path fill="#14241c" d="M0 150h320v34H0z"/>
+</svg>

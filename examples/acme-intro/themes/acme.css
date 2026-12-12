@@ -1,0 +1,117 @@
+/* Acme brand theme: tokens and slot hooks only. Shelf-label yellow, ink and bin green. */
+@layer gs-engine, gs-theme, gs-print, gs-print-user, gs-user;
+
+@layer gs-theme {
+  .gs-deck {
+    --gs-color-bg: #f5f7f2;
+    --gs-color-fg: #14241c;
+    --gs-color-muted: #4b5f54;
+    --gs-color-accent: #1a6a46;
+    --gs-color-accent-fg: #ffffff;
+    --gs-color-surface: #e4ebe0;
+    --gs-color-border: #bccabd;
+    --gs-color-link: #1a6a46;
+    --gs-color-code-bg: #14241c;
+    --gs-color-code-fg: #eaf2e6;
+    --gs-color-letterbox: #0c1611;
+    --gs-color-chrome: #4b5f54;
+    --gs-font-weight-heading: 800;
+    --gs-font-size-base: 50px;
+    --gs-font-size-code: 0.62em;
+    --gs-radius-md: 10px;
+    --gs-slide-padding: 104px;
+  }
+  .gs-deck [data-gs-block='heading'] {
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Default slides: heading stays at the top, the rest is centred in the space below. */
+  .gs-deck .gs-slide[data-gs-slide-layout='default'] .gs-slide-content > h2:first-child,
+  .gs-deck .gs-slide[data-gs-slide-layout='default'] .gs-slide-content > :last-child {
+    margin-bottom: auto;
+  }
+  .gs-deck .gs-slide[data-gs-slide-layout='default'] .gs-slide-content > [data-gs-block='list'] {
+    font-size: 1.12em;
+  }
+  .gs-deck
+    .gs-slide[data-gs-slide-layout='default']
+    .gs-slide-content
+    > [data-gs-block='list']
+    li
+    + li {
+    margin-top: 0.7em;
+  }
+  .gs-deck .gs-slide-content > [data-gs-block='columns'] + [data-gs-block='text'] {
+    margin-top: 0.6em;
+  }
+
+  /* Opening and closing slides: a yellow shelf label. */
+  .gs-deck .gs-slide[data-gs-slide-layout='title'] {
+    background: #ffc93c;
+  }
+  .gs-deck .gs-slide[data-gs-slide-layout='title'] [data-gs-block='image'] {
+    flex: 0 0 auto;
+  }
+  .gs-deck .gs-slide[data-gs-slide-layout='title'] [data-gs-block='image'] img {
+    flex: 0 0 auto;
+    height: 180px;
+    border-radius: 0;
+  }
+  .gs-deck .gs-slide[data-gs-slide-layout='title'] [data-gs-block='text'] em {
+    color: #3f3a1c;
+    font-size: 0.7em;
+    font-style: normal;
+  }
+  /* A bold link on a title slide is the call to action. */
+  .gs-deck .gs-slide[data-gs-slide-layout='title'] strong > a {
+    display: inline-block;
+    margin: 0.5em 0;
+    padding: 0.55em 1.1em;
+    border-radius: var(--gs-radius-md);
+    background: #14241c;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .gs-deck .gs-slide[data-gs-slide-layout='title'] strong > a:focus-visible {
+    outline: 6px solid #14241c;
+    outline-offset: 6px;
+  }
+
+  /* Section slides: bin green. */
+  .gs-deck .gs-slide[data-gs-slide-layout='section'] {
+    background: var(--gs-color-accent);
+    color: var(--gs-color-accent-fg);
+  }
+  /* Chrome sits over the slide, so it follows the background. */
+  .gs-deck[data-gs-layout='title'] .gs-chrome {
+    color: #14241c;
+    --gs-color-progress: #14241c;
+  }
+  .gs-deck[data-gs-layout='section'] .gs-chrome {
+    color: #ffffff;
+    --gs-color-progress: #ffc93c;
+  }
+  .gs-deck[data-gs-layout='section'] .gs-vertical-dot[data-gs-current] {
+    background: #ffc93c;
+  }
+
+  .gs-deck [data-gs-columns='4'] [data-gs-column],
+  .gs-deck [data-gs-columns='3'] [data-gs-column] {
+    padding-top: 0.5em;
+    border-top: 6px solid var(--gs-color-accent);
+  }
+  .gs-deck [data-gs-columns='4'] [data-gs-column] {
+    font-size: 0.82em;
+  }
+  .gs-deck .gs-slide[data-gs-slide-layout='center'] [data-gs-block='quote'] blockquote {
+    padding-left: 0;
+    border-left: 0;
+    font-size: 1.9em;
+    font-style: normal;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+}

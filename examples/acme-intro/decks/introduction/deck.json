@@ -1,0 +1,459 @@
+{
+  "$schema": "../../../../packages/core/dist/schema.json",
+  "version": 1,
+  "meta": {
+    "title": "Introducing Acme Pte. Ltd.",
+    "author": "Jane Doe",
+    "theme": "themes/acme.css",
+    "aspect": "16:9",
+    "lang": "en-SG",
+    "transition": "slide"
+  },
+  "features": {
+    "progress": {
+      "hideOnFirst": true
+    },
+    "verticalIndicator": true,
+    "counter": {
+      "format": "h.v/total"
+    },
+    "timing": {
+      "enabled": true,
+      "wordsPerMinute": 130,
+      "secondsPerSlide": 25
+    },
+    "sectionLabel": true,
+    "print": {
+      "backgrounds": true,
+      "pageNumbers": true,
+      "notes": "below"
+    }
+  },
+  "slides": [
+    {
+      "id": "welcome",
+      "title": "Acme Pte. Ltd.",
+      "layout": "title",
+      "duration": 30,
+      "features": {
+        "counter": false,
+        "timing": false
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "src": "assets/acme-mark.svg",
+          "alt": ""
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Acme Pte. Ltd."
+        },
+        {
+          "type": "text",
+          "text": "We keep small workshops from running out of parts."
+        },
+        {
+          "type": "text",
+          "text": "*A GraceSoft Lectern demo. Acme is a fictitious company.*"
+        }
+      ],
+      "notes": "Welcome everyone and introduce yourself.\n\nPress **S** for this presenter view, **O** for the slide overview and **F** for fullscreen. Acme, its people and its product are made up for this demo."
+    },
+    {
+      "id": "glance",
+      "title": "Acme at a glance",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Acme at a glance"
+        },
+        {
+          "type": "columns",
+          "columns": [
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "Founded"
+              },
+              {
+                "type": "text",
+                "text": "26 January 2026"
+              }
+            ],
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "Founder"
+              },
+              {
+                "type": "text",
+                "text": "Jane Doe"
+              }
+            ],
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "Product"
+              },
+              {
+                "type": "text",
+                "text": "Restock, a stock assistant for parts shelves"
+              }
+            ],
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "Customers"
+              },
+              {
+                "type": "text",
+                "text": "Workshops of 2 to 20 people"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Short on time? Go straight to [the product](#/product), [our first year](#/first-year) or [how to start](#/start)."
+        }
+      ],
+      "notes": "Read the four facts, then move on. The links jump to a slide by its `id`, which helps when the conversation goes off script."
+    },
+    {
+      "id": "problem",
+      "title": "The problem",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "One empty bin stops the whole job"
+        },
+        {
+          "type": "image",
+          "src": "assets/shelf.svg",
+          "alt": "Three shelves of full parts bins with a single empty bin on the middle shelf",
+          "fit": "cover",
+          "caption": "Twenty-three full bins do not help when the job needs the twenty-fourth."
+        }
+      ],
+      "notes": "Let the picture do the work. Ask who has stopped a job for a part that costs less than a coffee.",
+      "children": [
+        {
+          "title": "Why it keeps happening",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Why it keeps happening"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Counting is **nobody's job**, so it happens after something runs out",
+                "The reorder list lives in *one person's head*",
+                "Inventory software is built for warehouses, not for six shelves and a workbench"
+              ],
+              "fragments": true
+            }
+          ],
+          "notes": "Reveal one point at a time and pause after the second. Most rooms recognise that person."
+        }
+      ]
+    },
+    {
+      "id": "founder",
+      "title": "Why Jane started Acme",
+      "layout": "split",
+      "transition": "fade",
+      "duration": 60,
+      "blocks": [
+        {
+          "type": "image",
+          "src": "assets/jane-doe.svg",
+          "alt": "Monogram of Jane Doe, founder of Acme"
+        },
+        {
+          "type": "heading",
+          "text": "Why Jane started Acme"
+        },
+        {
+          "type": "text",
+          "text": "Jane Doe founded Acme on **26 January 2026** to fix the one chore every workshop puts off."
+        },
+        {
+          "type": "quote",
+          "text": "I wanted the shelf to tell me what it needed, before the customer did.",
+          "cite": "Jane Doe, Founder",
+          "fragment": true
+        }
+      ],
+      "notes": "Tell this as a story, in the first person if Jane is presenting. The quote appears on the next step."
+    },
+    {
+      "id": "product",
+      "title": "Restock",
+      "layout": "section",
+      "transition": "zoom",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Meet Restock"
+        },
+        {
+          "type": "text",
+          "text": "It watches your shelves and drafts the order. You approve it."
+        }
+      ],
+      "notes": "Section opener. Press the **down arrow** for the product slides, or the **right arrow** to skip them.",
+      "children": [
+        {
+          "title": "How it works",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "How it works"
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Count.** Take a photo of the shelf with your phone",
+                "**Predict.** Restock works out the day each part will run out",
+                "**Order.** It drafts a purchase order for you to approve"
+              ],
+              "ordered": true,
+              "fragments": true
+            },
+            {
+              "type": "text",
+              "text": "Nothing is ordered without a person saying yes.",
+              "fragment": true
+            }
+          ],
+          "notes": "Three steps, then the promise. The last line answers the question people ask most."
+        },
+        {
+          "title": "The morning check",
+          "transition": "fade",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "The morning check takes one tap"
+            },
+            {
+              "type": "image",
+              "src": "assets/restock-screen.svg",
+              "alt": "Restock screen for a fasteners shelf. M6 hex bolts have 12 left and run out Thursday; a draft order for 500 is ready to approve.",
+              "fit": "contain",
+              "caption": "Illustration of the Restock screen"
+            }
+          ],
+          "notes": "Point at the highlighted row first, then the draft order, then the Approve button."
+        },
+        {
+          "title": "Before and after",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "What changes on Monday morning"
+            },
+            {
+              "type": "columns",
+              "columns": [
+                [
+                  {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Before"
+                  },
+                  {
+                    "type": "list",
+                    "items": [
+                      "~~Walk the shelves with a clipboard~~",
+                      "~~Guess how long the bolts will last~~",
+                      "~~Drive to the hardware store at noon~~"
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "With Restock",
+                    "fragment": true
+                  },
+                  {
+                    "type": "list",
+                    "items": ["Open the list", "Approve the drafts", "Start the first job"],
+                    "fragments": true
+                  }
+                ]
+              ]
+            }
+          ],
+          "notes": "Read the left side aloud, then reveal the right side item by item."
+        },
+        {
+          "title": "For developers",
+          "transition": "none",
+          "duration": 45,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "It fits the tools you already have"
+            },
+            {
+              "type": "text",
+              "text": "Send a count from any system and get the run-out date back."
+            },
+            {
+              "type": "columns",
+              "columns": [
+                [
+                  {
+                    "type": "code",
+                    "lang": "json",
+                    "code": "// POST /v1/counts\n{\n  \"shelf\": \"fasteners\",\n  \"part\": \"M6-HEX-20\",\n  \"quantity\": 12\n}"
+                  }
+                ],
+                [
+                  {
+                    "type": "code",
+                    "lang": "json",
+                    "code": "// 200 OK\n{\n  \"runsOut\": \"2026-12-17\",\n  \"draftOrder\": 500,\n  \"status\": \"needs_approval\"\n}"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Orders stay in `needs_approval` until someone signs off."
+            }
+          ],
+          "notes": "Skip this slide for a non-technical audience. The endpoint is illustrative."
+        }
+      ]
+    },
+    {
+      "id": "customers",
+      "title": "Who we work with",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Built for people who make and mend"
+        },
+        {
+          "type": "columns",
+          "columns": [
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "Bike shops"
+              },
+              {
+                "type": "text",
+                "text": "Cables, pads and bearings that sell in ones and twos"
+              }
+            ],
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "Joineries"
+              },
+              {
+                "type": "text",
+                "text": "Screws, hinges and glue that vanish mid-project"
+              }
+            ],
+            [
+              {
+                "type": "heading",
+                "level": 3,
+                "text": "Repair benches"
+              },
+              {
+                "type": "text",
+                "text": "Hundreds of tiny parts, each needed once a month"
+              }
+            ]
+          ]
+        }
+      ],
+      "notes": "Pick the column closest to the audience and give an example from it."
+    },
+    {
+      "id": "first-year",
+      "title": "Our first year",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Our first year"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**January 2026.** Jane founds Acme Pte. Ltd.",
+            "**April 2026.** First Restock prototype, on one shelf",
+            "**September 2026.** Pilot opens to a small group of workshops",
+            "**Early 2027.** Restock opens to everyone"
+          ],
+          "fragments": true
+        }
+      ],
+      "notes": "The founding date is the only fixed fact here. The other milestones are placeholders, so replace them when you reuse this deck."
+    },
+    {
+      "id": "promise",
+      "title": "Our promise",
+      "layout": "center",
+      "transition": "fade",
+      "duration": 20,
+      "features": {
+        "progress": false,
+        "counter": false,
+        "timing": false
+      },
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "If a bin runs empty, that is on us.",
+          "cite": "The Acme promise"
+        }
+      ],
+      "notes": "Say it, then stop talking for a moment. Progress, counter and timing are switched off on this slide."
+    },
+    {
+      "id": "start",
+      "title": "Start with one shelf",
+      "layout": "title",
+      "transition": "zoom",
+      "duration": 60,
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Start with one shelf"
+        },
+        {
+          "type": "text",
+          "text": "Pick the shelf that runs out most. We will set it up with you."
+        },
+        {
+          "type": "text",
+          "text": "**[Book a pilot](mailto:hello@acme.example?subject=Book%20a%20pilot \"Email Acme to book a pilot\")**"
+        },
+        {
+          "type": "text",
+          "text": "*hello@acme.example*"
+        }
+      ],
+      "notes": "Ask for one thing: a date to set up the first shelf. Leave this slide up during questions."
+    }
+  ]
+}

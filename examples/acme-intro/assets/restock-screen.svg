@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 640" width="1500" height="640" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+<rect x="2" y="2" width="1496" height="636" rx="20" fill="#ffffff" stroke="#bccabd" stroke-width="4"/>
+<text x="56" y="88" font-size="42" font-weight="800" fill="#14241c">Shelf 3: fasteners</text>
+<text x="1444" y="88" font-size="30" text-anchor="end" fill="#4b5f54">Counted today, 08:15</text>
+<path d="M56 124h1388" stroke="#bccabd" stroke-width="3"/>
+<rect x="32" y="136" width="1436" height="84" rx="10" fill="#fff3cf"/>
+<text x="56" y="186" font-size="34" font-weight="700" fill="#14241c" dominant-baseline="middle" dy="-8">M6 hex bolts, 20 mm</text>
+<rect x="560" y="164" width="360" height="28" rx="6" fill="#e4ebe0"/><rect x="560" y="164" width="36" height="28" rx="6" fill="#14241c"/>
+<text x="950" y="186" font-size="30" fill="#4b5f54" dominant-baseline="middle" dy="-8">12 left</text>
+<text x="1444" y="186" font-size="30" font-weight="700" fill="#14241c" text-anchor="end" dominant-baseline="middle" dy="-8">Runs out Thursday</text>
+<text x="56" y="286" font-size="34" font-weight="400" fill="#14241c" dominant-baseline="middle" dy="-8">M6 washers</text>
+<rect x="560" y="264" width="360" height="28" rx="6" fill="#e4ebe0"/><rect x="560" y="264" width="245" height="28" rx="6" fill="#1a6a46"/>
+<text x="950" y="286" font-size="30" fill="#4b5f54" dominant-baseline="middle" dy="-8">340 left</text>
+<text x="1444" y="286" font-size="30" font-weight="400" fill="#14241c" text-anchor="end" dominant-baseline="middle" dy="-8">Fine for 5 weeks</text>
+<text x="56" y="386" font-size="34" font-weight="400" fill="#14241c" dominant-baseline="middle" dy="-8">Wood screws, 4 × 40</text>
+<rect x="560" y="364" width="360" height="28" rx="6" fill="#e4ebe0"/><rect x="560" y="364" width="187" height="28" rx="6" fill="#1a6a46"/>
+<text x="950" y="386" font-size="30" fill="#4b5f54" dominant-baseline="middle" dy="-8">210 left</text>
+<text x="1444" y="386" font-size="30" font-weight="400" fill="#14241c" text-anchor="end" dominant-baseline="middle" dy="-8">Fine for 3 weeks</text>
+<rect x="32" y="462" width="1436" height="146" rx="14" fill="#e4ebe0"/>
+<text x="64" y="526" font-size="34" font-weight="700" fill="#14241c">Draft order: 500 × M6 hex bolts</text>
+<text x="64" y="574" font-size="28" fill="#4b5f54">From your usual supplier. Nothing is sent until you approve it.</text>
+<rect x="1176" y="494" width="260" height="82" rx="10" fill="#1a6a46"/>
+<text x="1306" y="546" font-size="32" font-weight="700" fill="#ffffff" text-anchor="middle">Approve</text>
+</svg>
