@@ -31,10 +31,10 @@ test.describe('100-slide deck', () => {
     page,
     browserName,
   }) => {
-    // 400 rendered steps: WebKit without a GPU (CI) needs longer than the default 30 s.
-    // The per-step limits below are unchanged.
-    if (browserName === 'webkit') test.setTimeout(120_000);
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    // Playwright's Linux WebKit keeps every view transition's snapshots until garbage collection,
+    // even on a page without Lectern, and runs out of memory here. WebKit on macOS does not.
+    const leaksSnapshots = browserName === 'webkit' && process.platform === 'linux';
+    await page.emulateMedia({ reducedMotion: leaksSnapshots ? 'reduce' : 'no-preference' });
     await page.goto(PERF);
     await expect(page.locator('.gs-page[data-gs-current]')).toHaveCount(1);
     await page.evaluate(() => ((window as any).__longTasks = []));

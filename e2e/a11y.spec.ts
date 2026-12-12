@@ -42,14 +42,17 @@ for (const slug of ['keynote', 'lightning']) {
 }
 
 test('axe: encrypted deck unlock screen, error state and unlocked deck', async ({ page }) => {
+  // By id, not getByLabel: Firefox 159 crashes when Playwright and then the page (axe) read the
+  // form's aria-labelledby element. examples.spec.ts checks the label.
+  const passphrase = page.locator('#gs-passphrase');
   await page.goto(`${BASE}/secret/index.html`);
-  await expect(page.getByLabel('Passphrase')).toBeFocused();
+  await expect(passphrase).toBeFocused();
   await axe(page, 'unlock');
-  await page.getByLabel('Passphrase').fill('wrong passphrase');
+  await passphrase.fill('wrong passphrase');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('alert')).toContainText('Wrong passphrase');
   await axe(page, 'unlock error');
-  await page.getByLabel('Passphrase').fill(PASS);
+  await passphrase.fill(PASS);
   await page.keyboard.press('Enter');
   await expect(page.locator('.gs-page[data-gs-current]')).toHaveCount(1);
   await axe(page, 'unlocked');
