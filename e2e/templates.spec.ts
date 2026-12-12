@@ -12,14 +12,20 @@ test.use({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
 
 for (const t of templates) {
   for (const theme of themes) {
-    test(`template ${t} × ${theme}`, async ({ page }) => {
+    test(`template ${t} × ${theme}`, async ({ page, browserName }) => {
       const errors = watchErrors(page);
+      const shoot = async (name: string) => {
+        expect(errors).toEqual([]);
+        await expect(page).toHaveScreenshot(name, { maxDiffPixelRatio: 0.01 });
+        // In WebKit, Playwright adds a <style> to take the screenshot and our CSP logs it as blocked.
+        if (browserName === 'webkit') errors.length = 0;
+      };
       await open(page, `/e2e/.pages/tpl-${t}-${theme}.html`);
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator('.gs-deck')).toHaveAttribute('data-gs-theme', theme);
-      await expect(page).toHaveScreenshot(`${t}-${theme}-1.png`, { maxDiffPixelRatio: 0.01 });
+      await shoot(`${t}-${theme}-1.png`);
       await open(page, `/e2e/.pages/tpl-${t}-${theme}.html#/2`);
-      await expect(page).toHaveScreenshot(`${t}-${theme}-2.png`, { maxDiffPixelRatio: 0.01 });
+      await shoot(`${t}-${theme}-2.png`);
       expect(errors).toEqual([]);
     });
   }

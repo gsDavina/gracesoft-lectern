@@ -27,7 +27,13 @@ test.describe('100-slide deck', () => {
     expect(Math.max(0, ...t.longTasks)).toBeLessThan(300);
   });
 
-  test('navigates through every slide without jank (with transitions on)', async ({ page }) => {
+  test('navigates through every slide without jank (with transitions on)', async ({
+    page,
+    browserName,
+  }) => {
+    // 400 rendered steps: WebKit without a GPU (CI) needs longer than the default 30 s.
+    // The per-step limits below are unchanged.
+    if (browserName === 'webkit') test.setTimeout(120_000);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(PERF);
     await expect(page.locator('.gs-page[data-gs-current]')).toHaveCount(1);

@@ -58,9 +58,10 @@ export function renderBlock(doc: Document, block: Block): HTMLElement {
     }
     case 'image': {
       const img = h(doc, 'img', {
+        // Before `src`: WebKit starts fetching as soon as `src` is set.
+        loading: 'lazy',
         src: block.src,
         alt: block.alt,
-        loading: 'lazy',
         decoding: 'async',
         'data-gs-fit': block.fit,
       });

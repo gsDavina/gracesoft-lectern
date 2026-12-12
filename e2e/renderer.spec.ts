@@ -236,21 +236,14 @@ test('@touch swipe gestures navigate', async ({ page, browserName }) => {
       ([dx, dy]) => {
         const el = document.querySelector('.gs-viewport')!;
         const mk = (x: number, y: number) =>
-          new Touch({ identifier: 1, target: el, clientX: x, clientY: y });
-        el.dispatchEvent(
-          new TouchEvent('touchstart', {
-            touches: [mk(200, 200)],
-            changedTouches: [mk(200, 200)],
-            bubbles: true,
-          }),
-        );
-        el.dispatchEvent(
-          new TouchEvent('touchend', {
-            touches: [],
-            changedTouches: [mk(200 + dx!, 200 + dy!)],
-            bubbles: true,
-          }),
-        );
+          ({ identifier: 1, target: el, clientX: x, clientY: y }) as unknown as Touch;
+        // Playwright's WebKit can't construct Touch, so put the touch lists on plain events.
+        const fire = (type: string, touches: Touch[], changedTouches: Touch[]) =>
+          el.dispatchEvent(
+            Object.assign(new Event(type, { bubbles: true }), { touches, changedTouches }),
+          );
+        fire('touchstart', [mk(200, 200)], [mk(200, 200)]);
+        fire('touchend', [], [mk(200 + dx!, 200 + dy!)]);
       },
       [dx, dy],
     );

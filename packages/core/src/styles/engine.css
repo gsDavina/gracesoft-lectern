@@ -584,6 +584,11 @@
   .gs-presenter-button:focus-visible {
     opacity: 1;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .gs-presenter-button {
+      transition: none;
+    }
+  }
   .gs-presenter-blocked[hidden] {
     display: none;
   }

@@ -71,6 +71,10 @@ test('prefers-reduced-motion disables slide motion', async ({ page }) => {
   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
   expect(await vts(page)).toEqual([]);
   expect(await current(page)).toBe('3');
+  // Hovering the deck reveals the presenter button without a fade.
+  await page.mouse.move(300, 300);
+  await expect(page.locator('.gs-presenter-button')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.gs-presenter-button')).toHaveCSS('transition-duration', '0s');
   // Fragments appear without animation.
   await page.keyboard.press(' ');
   const anims = await page.evaluate(() => document.getAnimations().length);

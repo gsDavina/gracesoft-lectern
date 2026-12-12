@@ -22,7 +22,12 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     ...(all
       ? [
-          { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+          // One retry on CI, where the Firefox page process has crashed mid-test.
+          {
+            name: 'firefox',
+            use: { ...devices['Desktop Firefox'] },
+            retries: process.env.CI ? 1 : 0,
+          },
           { name: 'webkit', use: { ...devices['Desktop Safari'] } },
           { name: 'mobile-chrome', use: { ...devices['Pixel 7'] }, grep: /@touch/ },
           { name: 'mobile-safari', use: { ...devices['iPhone 14'] }, grep: /@touch/ },
