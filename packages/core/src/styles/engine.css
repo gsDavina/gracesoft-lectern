@@ -146,17 +146,26 @@
   .gs-slide[data-gs-slide-layout='split'] .gs-slide-content {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    /* Flexible first and last rows centre the right column beside the first block. Spacing is a
+       margin, not a row gap: a gap would also apply between the empty rows and clip tall slides. */
+    grid-template-rows: 1fr repeat(18, auto) 1fr;
     grid-auto-flow: row;
-    column-gap: calc(var(--gs-block-gap) * 3);
-    align-content: center;
+    gap: 0 calc(var(--gs-block-gap) * 3);
+  }
+  .gs-slide[data-gs-slide-layout='split'] .gs-slide-content::before {
+    content: '';
+    grid-area: 1 / 2;
   }
   .gs-slide[data-gs-slide-layout='split'] .gs-slide-content > :first-child {
     grid-column: 1;
-    grid-row: 1 / span 20;
+    grid-row: 1 / -1;
     align-self: center;
   }
   .gs-slide[data-gs-slide-layout='split'] .gs-slide-content > :not(:first-child) {
     grid-column: 2;
+  }
+  .gs-slide[data-gs-slide-layout='split'] .gs-slide-content > :nth-child(n + 3) {
+    margin-top: var(--gs-block-gap);
   }
 
   /* Blocks */
@@ -602,7 +611,8 @@
       16px/1.45 system-ui,
       sans-serif;
   }
-  .gs-presenter h2 {
+  /* Panel labels only: slide headings in the previews are h2 elements too. */
+  .gs-presenter > section > h2 {
     margin: 0 0 8px;
     font-size: 13px;
     text-transform: uppercase;

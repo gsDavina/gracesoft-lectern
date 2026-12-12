@@ -283,3 +283,35 @@ test('no console errors across a full run-through (under strict CSP)', async ({ 
   expect(errors).toEqual([]);
   expect(external).toEqual([]);
 });
+
+test.describe('split layout', () => {
+  for (const [nav, name] of [
+    ['1', 'a tall first block'],
+    ['2', 'a short first block'],
+  ] as const) {
+    test(`centres both columns inside the slide with ${name}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1920, height: 1080 });
+      await open(page, `/e2e/.pages/split.html#/${nav}`);
+      const box = await page.evaluate(() => {
+        const content = document.querySelector('.gs-page[data-gs-current] .gs-slide-content')!;
+        const rects = [...content.children].map((el) => el.getBoundingClientRect());
+        const [left, ...right] = rects;
+        const c = content.getBoundingClientRect();
+        return {
+          middle: c.top + c.height / 2,
+          contentTop: c.top,
+          contentBottom: c.bottom,
+          leftMiddle: left!.top + left!.height / 2,
+          rightTop: right[0]!.top,
+          rightBottom: right.at(-1)!.bottom,
+          gaps: right.slice(1).map((r, i) => r.top - right[i]!.bottom),
+        };
+      });
+      expect(box.rightTop).toBeGreaterThanOrEqual(box.contentTop - 1);
+      expect(box.rightBottom).toBeLessThanOrEqual(box.contentBottom + 1);
+      expect(Math.abs(box.leftMiddle - box.middle)).toBeLessThan(2);
+      expect(Math.abs((box.rightTop + box.rightBottom) / 2 - box.middle)).toBeLessThan(2);
+      for (const gap of box.gaps) expect(gap).toBeGreaterThan(10);
+    });
+  }
+});

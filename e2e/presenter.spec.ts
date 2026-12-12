@@ -142,3 +142,21 @@ test('works on file:// (no server)', async ({ context, page, browserName }) => {
   await p.keyboard.press('End');
   await expect.poll(() => current(page)).toBe('5');
 });
+
+test('slide headings in the previews keep the slide type scale', async ({ context, page }) => {
+  await open(page, '/e2e/.pages/split.html#/2');
+  const style = (p: Page, selector: string) =>
+    p
+      .locator(selector)
+      .first()
+      .evaluate((el) => {
+        const { fontSize, textTransform, color } = getComputedStyle(el);
+        return { fontSize, textTransform, color };
+      });
+  const heading = '.gs-page[data-gs-current] h2[data-gs-block]';
+  const audience = await style(page, heading);
+  const p = await openPresenter(context, page);
+  expect(await style(p, `.gs-presenter-current ${heading}`)).toEqual(audience);
+  // The panel labels keep their own small style.
+  expect((await style(p, '.gs-presenter-notes > h2')).fontSize).toBe('13px');
+});
