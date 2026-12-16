@@ -1,6 +1,6 @@
 {
   "name": "@gracesoft/lectern",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Developer-first slide engine: JSON or Markdown decks, tokenised theming, zero-HTML content.",
   "license": "MIT",
   "repository": {

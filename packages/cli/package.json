@@ -1,6 +1,6 @@
 {
   "name": "@gracesoft/lectern-cli",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Lectern CLI: dev, build, new, validate, convert.",
   "license": "MIT",
   "repository": {
