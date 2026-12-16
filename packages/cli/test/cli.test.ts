@@ -42,6 +42,26 @@ describe('lectern build', () => {
     expect(index).toContain('Alpha');
   });
 
+  it('every page links the Lectern icon; a deck can supply its own favicon.svg', async () => {
+    const root = threeDecks();
+    writeFileSync(
+      join(root, 'decks/gamma/favicon.svg'),
+      '<svg xmlns="http://www.w3.org/2000/svg"><!--own--></svg>',
+    );
+    expect((await run(root, 'build')).code).toBe(0);
+    for (const page of ['index.html', 'alpha/index.html', 'beta/index.html', 'gamma/index.html']) {
+      expect(read(root, `dist/${page}`), page).toContain(
+        '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
+      );
+    }
+    for (const icon of ['favicon.svg', 'alpha/favicon.svg', 'beta/favicon.svg']) {
+      const svg = read(root, `dist/${icon}`);
+      expect(svg, icon).toContain('#372aac');
+      expect(svg, icon).not.toContain('<style');
+    }
+    expect(read(root, 'dist/gamma/favicon.svg')).toContain('own');
+  });
+
   it('--deck <slug> builds only that deck', async () => {
     const root = threeDecks();
     const r = await run(root, 'build', '--deck', 'beta');

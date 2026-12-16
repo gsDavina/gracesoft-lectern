@@ -13,7 +13,7 @@ import { dirname, extname, join, resolve } from 'node:path';
 import type { Deck, Diagnostic } from '@gracesoft/lectern/model';
 import { encryptJson } from '@gracesoft/lectern/crypto';
 import type { LoadedConfig } from './config.js';
-import { INDEX_CSS, PAGE_CSS, deckPage, indexPage, type IndexEntry } from './html.js';
+import { FAVICON_SVG, INDEX_CSS, PAGE_CSS, deckPage, indexPage, type IndexEntry } from './html.js';
 import { checkDeck, discoverDecks, resolveDeckPath, type DeckSource } from './project.js';
 import { scanForSecrets } from './secrets.js';
 import { getPassphrase } from './passphrase.js';
@@ -66,6 +66,12 @@ const IMAGE_TYPES: Record<string, string> = {
   '.avif': 'image/avif',
   '.svg': 'image/svg+xml',
 };
+
+/** Writes the Lectern icon unless the deck folder already supplied its own `favicon.svg`. */
+function writeFavicon(dir: string): void {
+  const file = join(dir, 'favicon.svg');
+  if (!existsSync(file)) writeFileSync(file, FAVICON_SVG);
+}
 
 function copyDir(from: string, to: string, skip: (name: string) => boolean = () => false): void {
   if (!existsSync(from)) return;
@@ -233,6 +239,7 @@ export async function build(
     cpSync(join(core, 'lectern.iife.js'), join(out, 'lectern.js'));
     cpSync(join(core, 'lectern.css'), join(out, 'lectern.css'));
     writeFileSync(join(out, 'page.css'), PAGE_CSS);
+    writeFavicon(out);
     result.ok = true;
     index.push({
       slug: src.slug,
@@ -254,6 +261,7 @@ export async function build(
       indexPage(title, index, opts.csp ?? project.config.csp),
     );
     writeFileSync(join(outDir, 'index.css'), INDEX_CSS);
+    writeFavicon(outDir);
   }
   return { ok: results.every((r) => r.ok), outDir, decks: results };
 }

@@ -41,6 +41,7 @@ export function deckPage(o: PageOptions): string {
     <meta name="referrer" content="no-referrer">
     <meta name="generator" content="GraceSoft Lectern">
     <title>${escapeHtml(o.title)}</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="lectern.css">
     <link rel="stylesheet" href="page.css">
   </head>
@@ -81,6 +82,7 @@ export function indexPage(title: string, entries: IndexEntry[], csp: boolean): s
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">${meta}
     <title>${escapeHtml(title)}</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="index.css">
   </head>
   <body>
@@ -104,4 +106,15 @@ h1 { font-size: 32px; margin: 0 0 24px; }
 .decks a { font-weight: 600; color: #372aac; }
 @media (prefers-color-scheme: dark) { .decks a { color: #b9afff; } }
 .meta { opacity: 0.75; }
+`;
+
+/**
+ * The Lectern "LT" mark on a white tile, written as `favicon.svg` beside every built page.
+ * No `<style>`, so it renders under the strict CSP the dev server sends with every file.
+ */
+export const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -299.49 1090 1090">
+  <rect x="-80" y="-299.49" width="1090" height="1090" rx="200" fill="#fff"/>
+  <path fill="#372aac" d="M97,0h137.18l-74.83,380.89h231.42l-22.18,110.13H0L97,0Z"/>
+  <path fill="#000" d="M643.86,92.59h-155.2L507.36,0h422.64l-18.71,92.59h-154.5l-78.98,398.43h-112.25L643.86,92.59Z"/>
+</svg>
 `;
