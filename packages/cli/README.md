@@ -2,10 +2,13 @@
 
 The `lectern` command: develop, build, validate and convert [Lectern](../../README.md) decks.
 
+Lectern isn't published to npm. Build and pack it from a clone (`pnpm install`, `pnpm build`, `pnpm pack:local`), then install the tarballs into your project:
+
 ```sh
-npm create lectern@latest my-talks   # new project (recommended)
-npm i -D @gracesoft/lectern-cli       # or add to an existing one
+npm install -D path/to/lectern/packs/gracesoft-lectern-*.tgz
 ```
+
+To start a new project instead, see [Getting started](../../README.md).
 
 | Command                   |                                                                                           |
 | ------------------------- | ----------------------------------------------------------------------------------------- |

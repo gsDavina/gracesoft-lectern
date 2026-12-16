@@ -17,13 +17,13 @@ Note: This deck is the getting-started guide. Press S for the presenter view.
 ## Create a project
 
 ```sh
-npm create lectern@latest my-talks
+node lectern/packages/create-lectern/bin/create-lectern.js my-talks
 cd my-talks
 npm install
 npm run dev
 ```
 
-Pick a template, a theme and JSON or Markdown. Everything the prompts ask can also be given as a flag.
+Lectern isn't on npm: first clone it and run `pnpm install`, `pnpm build` and `pnpm pack:local` in `lectern`. Pick a template, a theme and JSON or Markdown. Everything the prompts ask can also be given as a flag.
 
 ---
 

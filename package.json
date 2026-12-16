@@ -16,6 +16,7 @@
     "test:e2e": "playwright test",
     "changeset": "changeset",
     "pack:dry": "node scripts/check-pack.mjs",
+    "pack:local": "node scripts/pack-local.mjs",
     "size": "node scripts/check-size.mjs",
     "docs:build": "cd docs/site && node ../../packages/cli/bin/lectern.js build",
     "docs:validate": "cd docs/site && node ../../packages/cli/bin/lectern.js validate"

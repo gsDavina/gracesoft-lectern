@@ -1,14 +1,18 @@
 /**
  * create-lectern — scaffold a new GraceSoft Lectern project.
  *
- *   npm create lectern@latest my-talks
- *   npm create lectern@latest my-talks -- --template workshop --theme dark --format md --yes
+ * Lectern isn't published to npm. Run this from a clone after `pnpm build` and `pnpm pack:local`:
  *
+ *   node lectern/packages/create-lectern/bin/create-lectern.js my-talks
+ *   node lectern/packages/create-lectern/bin/create-lectern.js my-talks --template workshop --yes
+ *
+ * The project depends on the clone's tarballs in `packs/` through `file:` paths.
  * Everything the prompts ask can be given as a flag, and both paths produce identical files.
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import {
   BUILTIN_THEMES,
@@ -121,6 +125,24 @@ function ownVersion(): string {
   return pkg.version;
 }
 
+/** Where `pnpm pack:local` writes the tarballs: `packs/` at the root of the clone. */
+export function defaultPacksDir(): string {
+  return fileURLToPath(new URL('../../../packs/', import.meta.url));
+}
+
+/** Absolute paths of the Lectern tarballs to depend on. */
+export interface Packs {
+  lectern: string;
+  cli: string;
+}
+
+/** The tarballs for this version in `dir`, or undefined when either is missing. */
+export function findPacks(dir: string, version = ownVersion()): Packs | undefined {
+  const lectern = join(dir, `gracesoft-lectern-${version}.tgz`);
+  const cli = join(dir, `gracesoft-lectern-cli-${version}.tgz`);
+  return existsSync(lectern) && existsSync(cli) ? { lectern, cli } : undefined;
+}
+
 /** Names of files that would conflict (ignores `.git` and OS clutter). */
 export function existingEntries(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -164,13 +186,20 @@ export interface GeneratedFile {
   content: string;
 }
 
-/** Pure: the files a project consists of, given the answers. */
+/**
+ * Pure: the files a project consists of, given the answers.
+ * With `packs`, the Lectern devDependencies are `file:` paths to those tarballs, relative to
+ * `root` (default: `dir` resolved from the current directory). Without, they are semver ranges.
+ */
 export function projectFiles(
   a: Pick<Answers, 'dir' | 'template' | 'theme' | 'format' | 'features'>,
-  opts: { version?: string; templates?: string } = {},
+  opts: { version?: string; templates?: string; packs?: Packs; root?: string } = {},
 ): GeneratedFile[] {
   const tdir = opts.templates ?? templatesDir();
   const version = opts.version ?? ownVersion();
+  const root = opts.root ?? resolve(a.dir);
+  const dep = (tarball: string | undefined) =>
+    tarball ? `file:${relative(root, tarball).split(BS).join('/')}` : `^${version}`;
   const name = slugify(basename(resolve(a.dir))) || 'lectern-project';
   const words = basename(resolve(a.dir)).replace(/[-_]+/g, ' ').trim();
   const title = words ? words[0]!.toUpperCase() + words.slice(1) : 'My deck';
@@ -197,8 +226,8 @@ export function projectFiles(
     type: 'module',
     scripts: { dev: 'lectern dev', build: 'lectern build', validate: 'lectern validate' },
     devDependencies: {
-      '@gracesoft/lectern': `^${version}`,
-      '@gracesoft/lectern-cli': `^${version}`,
+      '@gracesoft/lectern': dep(opts.packs?.lectern),
+      '@gracesoft/lectern-cli': dep(opts.packs?.cli),
     },
   };
 
@@ -261,6 +290,8 @@ export interface Flags {
   features?: FeatureKey[];
   install?: boolean;
   git?: boolean;
+  /** Folder holding the Lectern tarballs (default: the clone's `packs/`). */
+  packs?: string;
   yes: boolean;
   force: boolean;
 }
@@ -276,10 +307,12 @@ Usage: create-lectern [dir] [options]
   --features <a,b,...>    toggles to switch on: ${FEATURE_KEYS.join(', ')} (or "none")
   --install / --no-install  install dependencies (default: ask; --yes means no)
   --git / --no-git        initialise a git repository with a first commit (default: ask; --yes means yes)
+  --packs <dir>           folder with the Lectern tarballs (default: packs/ in this clone)
   -y, --yes               accept defaults for anything not given; never prompt
   --force                 write into a non-empty directory
   -h, --help              show this help
 
+Lectern isn't published to npm: run "pnpm build" and "pnpm pack:local" in the clone first.
 No remote is ever created.`;
 
 export function parseFlags(argv: string[]): Flags & { help: boolean } {
@@ -296,6 +329,7 @@ export function parseFlags(argv: string[]): Flags & { help: boolean } {
       'no-install': { type: 'boolean' },
       git: { type: 'boolean' },
       'no-git': { type: 'boolean' },
+      packs: { type: 'string' },
       yes: { type: 'boolean', short: 'y' },
       force: { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
@@ -329,6 +363,7 @@ export function parseFlags(argv: string[]): Flags & { help: boolean } {
     features,
     install: tri(values.install, values['no-install']),
     git: tri(values.git, values['no-git']),
+    packs: values.packs,
     yes: !!values.yes,
     force: !!values.force,
     help: !!values.help,
@@ -433,13 +468,19 @@ export function createProject(
     notice?: (msg: string) => void;
     templates?: string;
     version?: string;
+    packs?: Packs;
   } = {},
 ): CreateResult {
   const root = resolve(cwd, a.dir);
   const notice = opts.notice ?? ((m: string) => console.warn(m));
   const runner = opts.runner ?? realRunner;
   const pm = opts.pm ?? detectPackageManager();
-  const files = projectFiles(a, { templates: opts.templates, version: opts.version });
+  const files = projectFiles(a, {
+    templates: opts.templates,
+    version: opts.version,
+    packs: opts.packs,
+    root,
+  });
   mkdirSync(root, { recursive: true });
   writeFiles(root, files);
 
@@ -541,6 +582,8 @@ export interface MainOptions {
   interactive?: boolean;
   pm?: PackageManager;
   templates?: string;
+  /** Default tarball folder when `--packs` isn't given. */
+  packs?: string;
 }
 
 export async function main(argv: string[], o: MainOptions = {}): Promise<number> {
@@ -565,6 +608,16 @@ export async function main(argv: string[], o: MainOptions = {}): Promise<number>
   const templates = listTemplates(o.templates ?? templatesDir());
   if (!templates.length) {
     console.error('create-lectern: no templates found (broken install?)');
+    return 1;
+  }
+  const packsDir = flags.packs ? resolve(cwd, flags.packs) : (o.packs ?? defaultPacksDir());
+  const packs = findPacks(packsDir);
+  if (!packs) {
+    const v = ownVersion();
+    console.error(
+      `create-lectern: Lectern's packages aren't in ${packsDir} (looked for gracesoft-lectern-${v}.tgz and gracesoft-lectern-cli-${v}.tgz).\n` +
+        'Lectern isn\'t published to npm. Run "pnpm build" and "pnpm pack:local" in your Lectern clone, or pass --packs <dir>.',
+    );
     return 1;
   }
 
@@ -594,6 +647,7 @@ export async function main(argv: string[], o: MainOptions = {}): Promise<number>
       runner: o.runner,
       notice: say.warn,
       templates: o.templates,
+      packs,
     });
     const relPath = relative(cwd, result.root) || '.';
     const rel = relPath.startsWith('..') ? result.root : relPath;

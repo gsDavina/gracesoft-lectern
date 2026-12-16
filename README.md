@@ -2,12 +2,23 @@
 
 GraceSoft's own slide builder for developers. You write slides as data (JSON or Markdown), get a static deck you can open from disk or host anywhere, and present it with a synced speaker view.
 
+Lectern isn't published to npm. Build it from a clone, then create a project next to it:
+
 ```sh
-npm create lectern@latest my-talks
+git clone https://github.com/gsDavina/gracesoft-lectern.git lectern
+cd lectern
+pnpm install
+pnpm build
+pnpm pack:local
+cd ..
+
+node lectern/packages/create-lectern/bin/create-lectern.js my-talks
 cd my-talks
 npm install
 npm run dev
 ```
+
+`pnpm pack:local` writes the packages as tarballs to `lectern/packs/`, and the new project depends on them through `file:` paths. To update Lectern later, run `git pull`, `pnpm install`, `pnpm build` and `pnpm pack:local` in `lectern`, then `npm install` in your project.
 
 ## Why Lectern
 
@@ -34,7 +45,7 @@ npm run dev
 | [`examples/acme-intro`](examples/acme-intro) | A 14-slide introduction to a fictitious company, with a custom theme and a call to action. Its README lists which slide uses each feature |
 | [`examples/multi-deck`](examples/multi-deck) | Three decks sharing one config: JSON with a custom theme, Markdown, and a passphrase-protected deck                                       |
 
-To run one from a clone of this repo (use pnpm; `npm install` skips the workspace packages):
+To run one from your clone (use pnpm; `npm install` skips the workspace packages):
 
 ```sh
 pnpm install

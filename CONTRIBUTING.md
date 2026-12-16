@@ -15,7 +15,7 @@ pnpm test:e2e      # Playwright (run `pnpm exec playwright install` first)
 | ------------------------- | ------------------------------------------------------------------- |
 | `packages/core`           | `@gracesoft/lectern` — model, parsers, renderer, runtime            |
 | `packages/cli`            | `@gracesoft/lectern-cli` — `lectern dev/build/new/validate/convert` |
-| `packages/create-lectern` | `npm create lectern@latest` scaffolder                              |
+| `packages/create-lectern` | `create-lectern` project scaffolder                                 |
 | `themes/`                 | Built-in themes (tokens only)                                       |
 | `templates/`              | Starter templates (data only: deck files and optional tokens)       |
 | `examples/`               | Example projects used by end-to-end tests                           |

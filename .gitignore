@@ -168,3 +168,6 @@ examples/*/dist/
 examples/*/.lectern/
 docs/site/dist/
 docs/site/.lectern/
+
+# Local tarballs from `pnpm pack:local`
+packs/

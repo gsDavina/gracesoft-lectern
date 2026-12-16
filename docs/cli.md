@@ -1,17 +1,33 @@
 # CLI (`@gracesoft/lectern-cli`)
 
-Start a new project with the scaffolder (see [create-lectern](../packages/create-lectern/README.md)):
+Lectern isn't published to npm, so it installs from a clone of this repo. Build the packages once and pack them as tarballs:
 
 ```sh
-npm create lectern@latest my-talks
+git clone https://github.com/gsDavina/gracesoft-lectern.git lectern
+cd lectern
+pnpm install
+pnpm build
+pnpm pack:local   # writes packs/*.tgz
 ```
+
+Start a new project next to the clone with the scaffolder (see [create-lectern](../packages/create-lectern/README.md)), then install the tarballs:
+
+```sh
+node lectern/packages/create-lectern/bin/create-lectern.js my-talks
+cd my-talks
+npm install
+```
+
+The generated `package.json` depends on the tarballs through `file:` paths, so keep the project and the clone where they are (or edit the paths if you move one).
 
 Or add the CLI to an existing project:
 
 ```sh
-npm i -D @gracesoft/lectern-cli
+npm install -D path/to/lectern/packs/gracesoft-lectern-*.tgz
 npx lectern help
 ```
+
+The glob installs both `@gracesoft/lectern` and `@gracesoft/lectern-cli`. To update, pull and rebuild the clone, run `pnpm pack:local` again, then `npm install` in your project. If the version changed, the tarball names did too: update the `file:` paths, or rerun the `npm install …tgz` command above.
 
 ## Project layout
 

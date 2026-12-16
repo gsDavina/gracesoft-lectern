@@ -27,6 +27,19 @@ import {
 
 const TEMPLATES = templatesDir();
 const temp = () => mkdtempSync(join(tmpdir(), 'create-lectern-'));
+const VERSION = (
+  JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
+    version: string;
+  }
+).version;
+
+/** A folder holding (empty) tarballs named like `pnpm pack:local` output. */
+function fakePacks(dir = temp()): string {
+  mkdirSync(dir, { recursive: true });
+  for (const name of [`gracesoft-lectern-${VERSION}.tgz`, `gracesoft-lectern-cli-${VERSION}.tgz`])
+    writeFileSync(join(dir, name), '');
+  return dir;
+}
 
 function tree(root: string, dir = root): Record<string, string> {
   const out: Record<string, string> = {};
@@ -165,6 +178,23 @@ describe('generated files', () => {
     for (const l of ['node_modules/', 'dist/', '.lectern/', '.env']) expect(lines).toContain(l);
   });
 
+  it('with packs, devDependencies are file: paths to the tarballs relative to the project', () => {
+    const files = projectFiles(base, {
+      templates: TEMPLATES,
+      version: '1.2.3',
+      root: join(tmpdir(), 'work', 'my-talks'),
+      packs: {
+        lectern: join(tmpdir(), 'lectern', 'packs', 'gracesoft-lectern-1.2.3.tgz'),
+        cli: join(tmpdir(), 'lectern', 'packs', 'gracesoft-lectern-cli-1.2.3.tgz'),
+      },
+    });
+    const pkg = JSON.parse(files.find((f) => f.path === 'package.json')!.content);
+    expect(pkg.devDependencies).toEqual({
+      '@gracesoft/lectern': 'file:../../lectern/packs/gracesoft-lectern-1.2.3.tgz',
+      '@gracesoft/lectern-cli': 'file:../../lectern/packs/gracesoft-lectern-cli-1.2.3.tgz',
+    });
+  });
+
   it('config uses a type-only import and escapes quotes', () => {
     const files = projectFiles(
       { ...base, dir: "o'brien" },
@@ -286,7 +316,35 @@ describe('git', () => {
 });
 
 describe('main()', () => {
-  const quiet = { runner: fakeRunner().runner, templates: TEMPLATES, interactive: false };
+  const quiet = {
+    runner: fakeRunner().runner,
+    templates: TEMPLATES,
+    interactive: false,
+    packs: fakePacks(),
+  };
+
+  it('stops before writing anything when the tarballs are missing', async () => {
+    const cwd = temp();
+    const empty = temp();
+    expect(await main(['talk', '--yes'], { ...quiet, cwd, packs: empty })).toBe(1);
+    expect(logs.join('\n')).toMatch(/pnpm pack:local/);
+    expect(existsSync(join(cwd, 'talk'))).toBe(false);
+  });
+
+  it('--packs points at the tarballs, relative to the current directory', async () => {
+    const cwd = temp();
+    fakePacks(join(cwd, 'lectern', 'packs'));
+    const code = await main(['talk', '--yes', '--no-git', '--packs', 'lectern/packs'], {
+      ...quiet,
+      cwd,
+      packs: temp(),
+    });
+    expect(code).toBe(0);
+    const pkg = JSON.parse(readFileSync(join(cwd, 'talk', 'package.json'), 'utf8'));
+    expect(pkg.devDependencies['@gracesoft/lectern-cli']).toBe(
+      `file:../lectern/packs/gracesoft-lectern-cli-${VERSION}.tgz`,
+    );
+  });
 
   it('non-interactive flags and interactive answers produce identical projects', async () => {
     const a = temp();

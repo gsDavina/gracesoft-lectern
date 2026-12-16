@@ -91,8 +91,11 @@ describe('code samples', () => {
           .replace(/^\S+=\S+\s+/, '')
           .trim();
         const words = line.split(/\s+/);
-        const at = words.findIndex((w) => w === 'lectern');
-        if (at >= 0 && words[at - 1] !== 'create') {
+        // `lectern` as the command run (`lectern …`, `npx lectern …`), not an argument such as a clone dir.
+        const at = words.findIndex(
+          (w, i) => w === 'lectern' && (i === 0 || ['npx', 'exec'].includes(words[i - 1]!)),
+        );
+        if (at >= 0) {
           const cmd = words[at + 1]!;
           expect(['dev', 'build', 'new', 'validate', 'convert', 'help']).toContain(cmd);
           for (const flag of words.filter((w) => w.startsWith('--'))) {

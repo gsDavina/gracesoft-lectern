@@ -2,7 +2,7 @@
 
 Lectern's deck model, parser and browser runtime. You write slides as data (JSON or Markdown), and they render as a keyboard-, touch- and print-friendly deck. The runtime never touches `innerHTML` and runs under a strict CSP.
 
-Most people should use the CLI (`npm create lectern@latest`). Use this package directly to embed decks in your own pages.
+Most people should use the CLI (see [Getting started](../../README.md)). Lectern isn't published to npm: install it from the tarballs that `pnpm pack:local` writes in a clone of this repo. Use this package directly to embed decks in your own pages.
 
 ## Entry points
 
