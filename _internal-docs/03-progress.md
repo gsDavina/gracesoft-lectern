@@ -24,7 +24,7 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
 - Claim npm org `@gracesoft` and the three package names.
 - Create `GraceSoft-Dev/lectern` (work currently lives in `gsDavina/gracesoft-lectern`); check domain availability.
 - D4 business model (licence is MIT per the existing `LICENSE`; paid tiers undecided).
-- Publishing 1.0 to npm with provenance, and the announcement (staged: `.github/workflows/release.yml` + `.changeset/lectern-1-0.md`; needs the `NPM_TOKEN` secret, and `repository.url` updated if the repo moves).
+- The 1.0 release and announcement. npm publishing was removed when the repo went public (no `NPM_TOKEN`, no `publishConfig`); `.github/workflows/release.yml` now only opens the "Version Packages" PR.
 - Manual checks: screen readers (VoiceOver/NVDA), real-device touch, cross-browser print spot checks, fresh-machine smoke test.
 
 ---
@@ -264,13 +264,13 @@ Running log of implementation work against `01-milestones.md` and `02-test-check
   - JSON parses, complete decks validate, Markdown decks validate, CSS lints clean, TS transpiles.
   - Every `lectern` command and flag in shell samples exists in `HELP`, and every `create lectern` invocation parses.
   - Every relative link resolves, and the docs site validates and builds.
-- **Release plumbing.** Each package now has `repository`, `engines: node >=20` and `publishConfig: { access: public, provenance: true }`. `.github/workflows/release.yml` is manual (`workflow_dispatch`): changesets/action with `id-token: write` and `NPM_CONFIG_PROVENANCE`. It needs the `NPM_TOKEN` secret.
+- **Release plumbing.** Each package now has `repository`, `engines: node >=20` and `publishConfig: { access: public, provenance: true }`. `.github/workflows/release.yml` is manual (`workflow_dispatch`): changesets/action with `id-token: write` and `NPM_CONFIG_PROVENANCE`. It needs the `NPM_TOKEN` secret. (Later removed: the workflow no longer publishes to npm, and `publishConfig` is gone.)
 
 **Tests:** 212 unit/integration (Vitest) + 100 e2e (Chromium locally).
 
 **Not done here (needs the owner or a person)**
 
-- Publish 1.0 and announce. Everything is staged: run the Release workflow once the npm org and `NPM_TOKEN` exist. If the repo moves to `GraceSoft-Dev/lectern`, update each package's `repository.url` first, because provenance checks it.
+- Release 1.0 and announce. The Release workflow only versions; npm publishing was removed.
 - Manual checks: VoiceOver/NVDA, real devices, cross-browser print, and the fresh-machine smoke test. Keyboard-only use is automated (`a11y.spec.ts`), but the checklist marks it manual, so it is left for a human pass.
 - Firefox/WebKit runs of the new specs: those browsers aren't installed locally (installing them is a download), so they run first in CI (`LECTERN_ALL_BROWSERS=1`).
 - Visual baselines exist for Windows/Chromium only. On other platforms `updateSnapshots: 'missing'` records rather than compares. Commit Linux baselines from a CI artifact to turn on regression checks there.

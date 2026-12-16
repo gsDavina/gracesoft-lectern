@@ -38,9 +38,5 @@
   "dependencies": {
     "@gracesoft/lectern": "workspace:*",
     "jiti": "^2.7.0"
-  },
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
   }
 }

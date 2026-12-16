@@ -1,14 +1,13 @@
 name: Release
 
-# Manual: run from the Actions tab once the npm org and NPM_TOKEN secret exist.
-# With pending changesets it opens a "Version Packages" PR; once that PR is merged,
-# running it again publishes to npm with provenance.
+# Manual: run from the Actions tab. With pending changesets it opens a
+# "Version Packages" PR that bumps versions and updates the changelogs.
+# Nothing is published to npm, so no npm credentials are needed.
 on: workflow_dispatch
 
 permissions:
   contents: write
   pull-requests: write
-  id-token: write
 
 concurrency: release
 
@@ -22,7 +21,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm test
@@ -31,9 +29,5 @@ jobs:
       - uses: changesets/action@v1
         with:
           version: pnpm changeset version
-          publish: pnpm changeset publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: 'true'
